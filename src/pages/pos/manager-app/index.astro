@@ -1,0 +1,401 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import CtaBand from "../../../components/ui/CtaBand.astro";
+import Check from "../../../components/ui/Check.astro";
+import Phone from "../../../components/manager/Phone.astro";
+import { breadcrumbs, webPage, POS_SOFTWARE_ID } from "../../../data/schema";
+import { ROUTES } from "../../../data/site";
+import { binder } from "../../../lib/bind";
+import { staticFrame, HOME_ROWS, QUEUE, EX_FIELDS, DAY_GROUPS, DAY_ROWS, CHEQUES, STOCK_NAMES, CAPS } from "../../../lib/manager-demo";
+import "../../../styles/manager.css";
+
+const V = staticFrame();
+const { g, t, s, show } = binder(V);
+
+const back = '<path d="M19 12H5M11 6l-6 6 6 6"></path>';
+const sections = {
+  expenses: [
+    "Capture bills with the phone camera, or record expenses that have no bill",
+    "A separate verification step compares the photo with the details entered",
+    "Approve as submitted, edit and approve, or reject with a reason",
+    "Browse and export expenses for today, this week, this month or any date range",
+  ],
+  people: [
+    "Level 1 and Level 2 approval, with the option to change the amount",
+    "Record payment in cash or by bank transfer, with the receipt attached",
+    "Approve leave and review employee documents, bank details and probation",
+    "Staff can raise their own leave, advance and salary loan requests",
+  ],
+  dayEnd: [
+    "A checklist shows which reports are still missing",
+    "Actual totals entered for each payment method",
+    "Variances highlighted before the day is signed off",
+    "Every report stays attached to the day for later checks",
+  ],
+  cheques: [
+    "Overdue and upcoming cheques at a glance",
+    "Reminders before each cheque date",
+    "History of realised, returned and cancelled cheques",
+    "Supplier list with the expenses and cheques linked to each one",
+  ],
+};
+const heroChips = ["Works with Sentio POS", "One outlet or many", "Role-based access", "PIN and fingerprint sign-in", "English, Sinhala and Tamil"];
+
+const title = "Sentio Manager | Restaurant Manager App for Sentio POS";
+const description =
+  "Sentio Manager, coming soon: the mobile app for restaurant managers using Sentio POS. Approve expenses and advances, check day-end reports and track cheques.";
+const jsonLd = [
+  webPage(ROUTES.manager, title, description, "WebPage", { about: { "@id": POS_SOFTWARE_ID } }),
+  breadcrumbs(ROUTES.manager, [
+    { name: "Sentio POS", path: "/pos/" },
+    { name: "Sentio Manager", path: ROUTES.manager },
+  ]),
+];
+---
+
+<SiteLayout
+  nav="manager"
+  current={ROUTES.manager}
+  title={title}
+  description={description}
+  ogTitle="Sentio Manager: your outlets, in your pocket"
+  ogDescription="The mobile app for restaurant managers using Sentio POS. Approve expenses and advances, check day-end reports and track supplier cheques."
+  image="/assets/og-image-pos.png"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="mgr-hero sl-grid" data-demo="home">
+    <div class="ring1 sl-spin" aria-hidden="true"></div>
+    <div class="ring2 sl-spinr" aria-hidden="true"></div>
+    <div class="wrap mgr-hero__inner">
+      <div class="mgr-hero__copy">
+        <a class="back-link" href={ROUTES.pos}>← Sentio POS</a>
+        <div class="badge-row">
+          <span class="badge">Sentio Manager · Mobile app</span>
+          <span class="badge badge--soon"><span class="dot sl-pulse"></span>Coming soon</span>
+        </div>
+        <h1>Your outlets,<br /><span class="accent">in your pocket.</span></h1>
+        <p class="lede">Sentio Manager is the mobile app for restaurant managers and owners using Sentio POS. Approve expenses and staff requests, check day-end reports, keep track of supplier cheques and see sales and stock for every outlet, wherever you are.</p>
+        <div class="chips">{heroChips.map((c) => <span class="chip">{c}</span>)}</div>
+        <div class="btn-row" style="margin-top: 6px">
+          <a class="btn btn--primary btn--lg" href={ROUTES.demo}>Request a Demo</a>
+          <a class="btn btn--ghost btn--lg" href={ROUTES.pos}>Explore Sentio POS</a>
+        </div>
+      </div>
+      <Phone label="Sentio Manager home screen: pending approvals, cheques due and daily sales for the selected outlet">
+        <div class="p-scroll" style="padding-top: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span class="outlet sl-ease">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg>
+              <span {...t("home.outlet")}>{g("home.outlet")}</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+            <span style="width: 40px; height: 40px; border-radius: 50%; background: #EEF2F0; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B52" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"></path><rect x="9" y="10" width="6" height="5" rx="1"></rect></svg></span>
+          </div>
+          <b style="font-size: 23px; letter-spacing: -.01em">Hello, N. Perera</b>
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px">My Work</b><span style="font-size: 13px; color: #0E6B52" {...t("home.pending")}>{g("home.pending")}</span></div>
+          {
+            HOME_ROWS.map((r, i) => (
+              <div class="p-row sl-ease" {...s({ background: `home.rows.${i}.bg`, "border-color": `home.rows.${i}.bd` })}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6B52" stroke-width="1.7" stroke-linecap="round"><path d={r[2]}></path></svg>
+                <span><b>{r[0]}</b><span class="p-muted" {...t(`home.rows.${i}.sub`)}>{g(`home.rows.${i}.sub`)}</span></span>
+                <span style="color: #5F6B66">›</span>
+              </div>
+            ))
+          }
+          <div style="padding: 12px 14px; border-radius: 14px; background: #F1F4F2">
+            <b style="font-size: 14px">Cheques Due ›</b>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 12px; color: #5F6B66">
+              <span>Today<br /><b style="font-size: 16px; color: #1C2421">Rs 0.00</b><br />No cheques due</span>
+              <span>Tomorrow<br /><b style="font-size: 16px; color: #B7791F">Rs 22,500.00</b><br />2 cheques due</span>
+            </div>
+          </div>
+          <b style="font-size: 15px; margin-top: 2px">Outlet Overview</b>
+          <div class="p-row" style="border-color: #DCE3E0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6B52" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+            <span><b>Daily Sales</b><span class="p-muted" {...t("home.sales")}>{g("home.sales")}</span></span>
+            <span style="color: #5F6B66">›</span>
+          </div>
+        </div>
+        <div class="p-tabs" slot="after">
+          <span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6B52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Home</span>
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"></path></svg>Expenses</span>
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"></path></svg>People</span>
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6B66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"></path><rect x="9" y="10" width="6" height="5" rx="1"></rect></svg>Account</span>
+        </div>
+      </Phone>
+    </div>
+  </section>
+
+  <!-- MY WORK -->
+  <section class="section" style="padding-bottom: 20px" data-demo="queue">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 44px; max-width: 780px">
+        <span class="eyebrow">// My work</span>
+        <h2 class="h2">One list of everything waiting on you.</h2>
+        <p class="copy">Bills to verify, expenses to approve, leave and advance requests, day-end reports and cheques falling due all land in a single queue. Each manager sees only the outlets, modules and actions enabled for their role.</p>
+      </div>
+      <div class="queue-grid sl-rv">
+        {
+          QUEUE.map((q, i) => (
+            <div class="qcard sl-ease" {...s({ "border-color": `queue.${i}.bd`, background: `queue.${i}.bg`, "box-shadow": `queue.${i}.glow` })}>
+              <span class="top"><span>0{i + 1}</span><b {...s({ color: `queue.${i}.cc` })}>{q[2]}</b></span>
+              <b class="t">{q[0]}</b>
+              <span class="d">{q[1]}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 EXPENSES -->
+  <section class="mgr-section" data-demo="ex">
+    <div class="wrap split">
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">01 · Expenses</span>
+        <h2 class="h2-sm">Snap the bill. Verify it. Approve it.</h2>
+        <p class="copy">Bills are photographed the moment they arrive, checked against the original by a second person, then approved by someone with the right permission. Nothing gets paid from a crumpled receipt in a drawer.</p>
+        <ul class="checks checks--col">{sections.expenses.map((x) => <li><Check />{x}</li>)}</ul>
+      </div>
+      <Phone label="Expense flow: a bill is photographed, verified against the details, then approved">
+        <div class="p-head"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2421" stroke-width="2" stroke-linecap="round" set:html={back} /><b {...t("ex.title")}>{g("ex.title")}</b></div>
+        <div class="p-scroll" style="padding-top: 6px; gap: 10px">
+          <span class="p-muted" {...t("ex.sub")}>{g("ex.sub")}</span>
+          <div class="cam" {...s({ height: "ex.camH", background: "ex.camBg" })}>
+            <div class="cam__bill" {...s({ transform: "ex.billTf" })}>
+              <b style="font-size: 9px; letter-spacing: .06em; color: #333">CEYLON ELECTRICITY BOARD</b>
+              <i style="width: 80%"></i><i style="width: 60%"></i><i style="width: 70%"></i>
+              <span style="margin-top: auto; display: flex; justify-content: space-between; font-size: 9px; color: #333"><span>TOTAL</span><b>76,120.00</b></span>
+            </div>
+            <div class="cam__scan" {...show("ex.scanning")}></div>
+            <span class="cam__tag" {...t("ex.camTag")}>{g("ex.camTag")}</span>
+          </div>
+          {
+            EX_FIELDS.map((f, i) => (
+              <div class="ex-field sl-ease" {...s({ "border-color": `ex.fields.${i}.bd`, opacity: `ex.fields.${i}.op`, transform: `ex.fields.${i}.tf` })}>
+                <small>{f[0]}</small>
+                <div>{f[1]}</div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="p-foot">
+          <div class="p-btn sl-ease" {...t("ex.btn")} {...s({ background: "ex.btnBg" })}>{g("ex.btn")}</div>
+          <div class="p-btn2" {...t("ex.btn2")}>{g("ex.btn2")}</div>
+        </div>
+        <div class="p-done sl-fade" {...show("ex.done")}>
+          <span class="tick"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6"><path class="sl-check" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <b style="font-size: 21px">Expense approved</b>
+          <span style="font-size: 14px; color: #5F6B66; line-height: 1.5">Ceylon Electricity Board · Rs 76,120.00<br />Recorded against Colombo 03</span>
+        </div>
+      </Phone>
+    </div>
+  </section>
+
+  <!-- 02 PEOPLE -->
+  <section class="mgr-section" data-demo="adv">
+    <div class="wrap split split--rev">
+      <Phone tone="blue" label="Salary advance review: level 1 and level 2 approval, then payment by bank transfer">
+        <div class="p-head"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2421" stroke-width="2" stroke-linecap="round" set:html={back} /><b>Review advance</b></div>
+        <div class="p-scroll">
+          <div style="display: flex; gap: 6px">
+            {[0, 1, 2, 3].map((i) => <span class="sl-ease" {...s({ background: `adv.steps.${i}.bg` }, "flex: 1 1 0; height: 4px; border-radius: 2px")} />)}
+          </div>
+          <span class="sl-ease" {...t("adv.pill")} {...s({ background: "adv.pillBg", color: "adv.pillFg" }, "align-self: flex-start; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600")}>{g("adv.pill")}</span>
+          <div style="padding: 16px; border-radius: 14px; background: #E4F1EA">
+            <div class="p-muted" {...t("adv.amtLabel")}>{g("adv.amtLabel")}</div>
+            <b style="display: block; font-size: 30px; letter-spacing: -.02em; margin-top: 4px">Rs 25,000.00</b>
+            <div style="font-size: 13px; color: #5F6B66; margin-top: 4px">Sameera Silva · Medical expense</div>
+          </div>
+          <span class="p-muted">Employee</span>
+          <div style="border-radius: 14px; border: 1px solid #DCE3E0; padding: 4px 14px">
+            <div class="kv"><span>Gross salary</span><b>Rs 72,000.00 / month</b></div>
+            <div class="kv"><span>Advances paid so far</span><b>Rs 15,000.00</b></div>
+            <div class="kv"><span>After this advance</span><b>Rs 40,000.00</b></div>
+          </div>
+          <div class="p-row sl-fade" style="border-color: #DCE3E0; font-size: 13px" {...show("adv.paid")}>
+            <span style="width: 34px; height: 34px; border-radius: 8px; background: #EEF2F0; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B52" stroke-width="1.8"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"></path></svg></span>
+            <span><b>Bank transfer</b><span class="p-muted">Receipt attached · 04 Nov 2026</span></span>
+          </div>
+        </div>
+        <div class="p-foot">
+          <div class="p-btn sl-ease" {...t("adv.btn")} {...s({ background: "adv.btnBg" })}>{g("adv.btn")}</div>
+          <div class="p-btn2" {...t("adv.btn2")}>{g("adv.btn2")}</div>
+        </div>
+      </Phone>
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">02 · People</span>
+        <h2 class="h2-sm">Salary advances with two sets of eyes.</h2>
+        <p class="copy">Leave and salary advance requests come to the manager with the context needed to decide: gross salary, advances already paid and what the balance will be after approval. Larger requests move to a second level before anything is paid.</p>
+        <ul class="checks checks--col">{sections.people.map((x) => <li><Check />{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 DAY END -->
+  <section class="mgr-section" data-demo="day">
+    <div class="wrap split">
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">03 · Day end</span>
+        <h2 class="h2-sm">Close every day with the paperwork in place.</h2>
+        <p class="copy">Each outlet uploads its day-end reports: petty cash book, cash drawer report, POS float reports and card terminal reports. Managers then enter the actual totals, and any difference from the expected figure is flagged for review.</p>
+        <ul class="checks checks--col">{sections.dayEnd.map((x) => <li><Check />{x}</li>)}</ul>
+      </div>
+      <Phone label="Day-end report: reports are attached, actual totals entered and a cash variance flagged">
+        <div class="p-head"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2421" stroke-width="2" stroke-linecap="round" set:html={back} /><b>Day-End Report</b></div>
+        <div class="p-scroll" style="gap: 10px">
+          <span class="p-muted">Colombo 03 · 03 Nov 2026 · <span {...t("day.state")}>{g("day.state")}</span></span>
+          <div class="sl-ease" {...s({ background: "day.bannerBg" }, "padding: 12px 14px; border-radius: 12px")}>
+            <b {...t("day.banner")} {...s({ color: "day.bannerFg" }, "font-size: 13.5px")}>{g("day.banner")}</b>
+            <div style="height: 6px; border-radius: 3px; background: rgba(14,107,82,.15); margin-top: 8px; overflow: hidden"><div {...s({ width: "day.pct" }, "height: 100%; background: #0E6B52; border-radius: 3px; transition: width .6s ease")} /></div>
+          </div>
+          {
+            DAY_GROUPS.map((d, i) => (
+              <div class="p-card" style="padding: 11px 14px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+                <b style="font-size: 14px">{d[0]} ›</b>
+                <span class="sl-ease" {...t(`day.groups.${i}.count`)} {...s({ background: `day.groups.${i}.bg`, color: `day.groups.${i}.fg` }, "align-self: flex-start; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600")}>{g(`day.groups.${i}.count`)}</span>
+                <span class="p-muted">{d[1]}</span>
+              </div>
+            ))
+          }
+          <div class="sl-fade" style="border-radius: 12px; border: 1px solid #DCE3E0; padding: 4px 14px" {...show("day.totals")}>
+            {
+              DAY_ROWS.map((r) => (
+                <div class="kv" style="align-items: center; padding: 8px 0; font-size: 12.5px">
+                  <span>{r[0]}</span>
+                  <span style="display: flex; flex-direction: column; align-items: flex-end"><b style="color: #1C2421">{r[1]}</b><span style={`font-size: 11px; color: ${r[3]}`}>{r[2]}</span></span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="p-foot">
+          <div class="p-btn" style="background: #0E6B52" {...t("day.btn")}>{g("day.btn")}</div>
+        </div>
+      </Phone>
+    </div>
+  </section>
+
+  <!-- 04 CHEQUES -->
+  <section class="mgr-section" data-demo="chq">
+    <div class="wrap split split--rev">
+      <Phone tone="amber" label="Cheque tracker: overdue and upcoming supplier cheques, with a reminder for a cheque due tomorrow">
+        <div class="p-head"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2421" stroke-width="2" stroke-linecap="round" set:html={back} /><b>Cheque Tracker</b></div>
+        <div class="p-scroll">
+          <span class="p-muted">Colombo 03 · Cheques issued to suppliers</span>
+          <div class="p-card" style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; font-size: 13px; color: #8A948F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A948F" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search cheque, supplier or expense</div>
+          <b style="font-size: 15px">Overdue &amp; Next 2 Days</b>
+          <div style="border-radius: 14px; border: 1px solid #DCE3E0">
+            <div style="padding: 12px 14px; border-bottom: 1px solid #EEF1EF"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #9A5B12">Overdue <span style="padding: 1px 8px; border-radius: 999px; background: #FBEBD3; font-size: 11px">2</span></span><div style="font-size: 12.5px; color: #5F6B66; margin-top: 4px">Rs 26,000.00 · 2 cheques · needs clearance</div></div>
+            <div style="padding: 12px 14px"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #2F5BB7">Due 05 Nov <span style="padding: 1px 8px; border-radius: 999px; background: #E3EBFB; font-size: 11px">2</span></span><div style="font-size: 12.5px; color: #5F6B66; margin-top: 4px">Rs 22,500.00 · 2 cheques due soon</div></div>
+          </div>
+          <b style="font-size: 15px">Upcoming</b>
+          {
+            CHEQUES.map((q, i) => (
+              <div class="sl-ease" {...s({ "border-color": `chq.${i}.bd`, background: `chq.${i}.bg` }, "display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 12px; border: 1px solid; font-size: 13px")}>
+                <span style="display: flex; flex-direction: column; gap: 2px"><b>{q[0]} · {q[1]}</b><span class="p-muted">{q[2]}</span></span>
+                <b>{q[3]}</b>
+              </div>
+            ))
+          }
+        </div>
+        <div class="notif">
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: #0E6B52; flex: none; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 2px; font-size: 12px"><b style="font-size: 12.5px">Cheque due tomorrow</b><span style="color: #C9D2CE">004822 · Metro Packaging · Rs 12,500.00</span></span>
+        </div>
+      </Phone>
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">04 · Cheques &amp; suppliers</span>
+        <h2 class="h2-sm">Know which cheques clear this week.</h2>
+        <p class="copy">Pay supplier expenses by cheque, attach a photo of the cheque and split one cheque across several bills. The cheque tracker shows what is overdue and what is due next, and reminders arrive before the date.</p>
+        <ul class="checks checks--col">{sections.cheques.map((x) => <li><Check />{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALES & STOCK -->
+  <section class="mgr-section" style="padding-bottom: 20px" data-demo="sales">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px; max-width: 760px">
+        <span class="eyebrow">05 · Sales &amp; stock</span>
+        <h2 class="h2-sm">See how the day is going, from anywhere.</h2>
+        <p class="copy">Sales figures come straight from Sentio POS. Switch between one outlet and all of them, filter by date, and break totals down by outlet, order type and payment method.</p>
+      </div>
+      <div class="dash sl-rv">
+        <div class="dash__panel" style="flex: 3 1 520px">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px"><h3>Daily Sales</h3><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(124,242,210,.35); font-size: 12px; color: var(--eyebrow)">All outlets · Today</span></div>
+          <div class="kpis">
+            <div><small>Total Sales</small><b {...t("sales.total")}>{g("sales.total")}</b><em {...t("sales.bills")}>{g("sales.bills")}</em></div>
+            <div><small>Average Bill</small><b>Rs 1,057.00</b><em>per bill</em></div>
+            <div><small>Average Cover</small><b>Rs 1,529.00</b><em>318 covers</em></div>
+            <div><small>Discounts</small><b>Rs 18,600.00</b><em>24 bills</em></div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--faint)"><span>Sales by time</span><span>Peak 8 to 9 pm · Rs 71,000.00</span></div>
+            <div class="bars" role="img" aria-label="Bar chart of sales by hour from 6 am to 11 pm, peaking between 8 and 9 pm">
+              {V.sales.bars.map((_, i) => <span class="sl-ease" {...s({ height: `sales.bars.${i}.h`, background: `sales.bars.${i}.bg` })} />)}
+            </div>
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--dim); margin-top: 8px"><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div>
+          </div>
+        </div>
+        <div class="dash__panel" style="flex: 2 1 340px; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h3>Stock</h3><span style="font-size: 12px; color: var(--faint)">Colombo 03</span></div>
+          {
+            STOCK_NAMES.map((n, i) => (
+              <div class="stock-row">
+                <div><span>{n}</span><span class="lvl" {...t(`stock.${i}.lvl`)} {...s({ color: `stock.${i}.c` })}>{g(`stock.${i}.lvl`)}</span></div>
+                <div class="track"><div {...s({ width: `stock.${i}.w`, background: `stock.${i}.c` })} /></div>
+              </div>
+            ))
+          }
+          <div class="chips" style="margin-top: auto; gap: 8px">
+            <span class="chip" style="padding: 6px 10px; font-size: 12.5px">Transfers between outlets</span>
+            <span class="chip" style="padding: 6px 10px; font-size: 12.5px">Supplier returns</span>
+            <span class="chip" style="padding: 6px 10px; font-size: 12.5px">Wastage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="mgr-section" style="padding-bottom: 20px">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px; max-width: 760px">
+        <span class="eyebrow">// Built for managers</span>
+        <h2 class="h2-sm">Made for the person between the floor and the office.</h2>
+      </div>
+      <div class="caps sl-rv">
+        {
+          CAPS.map((c) => (
+            <div class="cap card sl-card">
+              <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c[2]}></path></svg></span>
+              <b>{c[0]}</b>
+              <span>{c[1]}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand>
+    <h2 style="font-size: clamp(34px, 4.6vw, 62px)">Be first to use Sentio Manager.</h2>
+    <p>Sentio Manager is in development. Book a Sentio POS demo and we will show you the manager app and let you know when it is ready for your outlets.</p>
+    <div class="btn-row" style="justify-content: center">
+      <a class="btn btn--primary btn--lg" href={ROUTES.demo}>Request a Demo</a>
+      <a class="btn btn--ghost btn--lg" href={ROUTES.pos}>Explore Sentio POS</a>
+    </div>
+  </CtaBand>
+</SiteLayout>
+
+<script>
+  import { apply, run } from "../../../lib/bind";
+  import { frame, STATIC_TICKS } from "../../../lib/manager-demo";
+
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const key = root.dataset.demo as keyof typeof STATIC_TICKS;
+    run(root, 1400, (tick) => apply(root, frame(tick)), STATIC_TICKS[key]);
+  });
+</script>

@@ -9,38 +9,44 @@ Corporate website for **sentioLogic**, a software engineering company, plus the 
 ## Architecture
 
 - `src/pages/` — one file per URL (`trailingSlash: "always"`):
-  - `index.astro` — company home (Hero, Sentio POS teaser, Services, Industries, About, Approach, Contact CTA)
-  - `contact/index.astro` — enquiry form (Formspree + reCAPTCHA). `?topic=pos-demo` pre-selects the Sentio POS demo topic
-  - `pos/index.astro`, `pos/terminal/index.astro`, `pos/admin/index.astro` — Sentio POS module
-  - `pos/privacy/index.astro`, `pos/terms/index.astro` — Sentio POS Privacy Policy and Terms & Conditions, rendered from `src/content/legal/*.md` (linked from the POS footer)
+  - `index.astro` — company home (hero orbit, stats, Sentio POS + Sentio Manager features, Services, Industries, About, Process, CTA)
+  - `contact/index.astro` and `pos/demo/index.astro` — the shared `EnquiryForm` (Formspree + reCAPTCHA); `/pos/demo/` pre-selects the Sentio POS demo topic (as does the older `/contact/?topic=pos-demo`)
+  - `pos/index.astro` — Sentio POS product page (terminal, payment, Web Admin Portal and operations sections are animated HTML mock-ups)
+  - `pos/manager-app/index.astro` — Sentio Manager (coming soon) mobile app page
+  - `work/vehicle-recovery-marketplace/index.astro` — anonymised case study ("Work" in the nav)
+  - `privacy/`, `terms/` — company Privacy Policy and Terms of Use; `pos/privacy/`, `pos/terms/` — Sentio POS legal. All rendered from `src/content/legal/*.md`
   - `sitemap.xml.ts` — flat `/sitemap.xml` of every page except the 404
   - `404.astro`
-- `src/layouts/` — `BaseLayout` (document head, SEO, fonts) → `SiteLayout` (company shell) / `PosLayout` (POS brandbar, product nav, dialogs)
-- `src/components/` — `Seo.astro` (title/description/canonical/OG/JSON-LD), company header/footer, `pos/*` (header, footer, `Screen` lightbox figure, `DemoLink`, `DemoCta`, dialogs)
-- `src/data/schema.ts` — shared JSON-LD (Organization, SoftwareApplication, breadcrumbs)
-- `src/content/legal/` — legal Markdown (frontmatter: title, description, summary, effective, updated). Edit these to change the policy text
+- `src/layouts/` — `BaseLayout` (document head, SEO, fonts, base CSS) → `SiteLayout` (company shell; `nav="manager"` variant, `minimal` for the contact page) / `PosLayout` (company logo + "Sentio POS" product header and footer)
+- `src/components/` — `Header.astro` (shared sticky header + mobile menu), `EnquiryForm.astro`, `SiteFooter.astro`, `pos/PosFooter.astro`, `LegalDocument.astro`, `Seo.astro`, `ui/` (`CtaBand`, `Check`), `manager/Phone.astro`
+- `src/data/site.ts` — routes, company details, reCAPTCHA key; `src/data/schema.ts` — JSON-LD nodes (Organization, WebSite, WebPage/ContactPage, SoftwareApplication, FAQPage, Article, BreadcrumbList) linked by `@id`
+- `src/content/legal/` — legal Markdown: `privacy.md` / `terms.md` (Sentio POS), `site-privacy.md` / `site-terms.md` (company). Frontmatter: title, description, summary, effective, updated. Section numbers are added automatically
 - `src/lib/legal.ts` — placeholder guard: any `[bracketed]` text left in the legal Markdown shows as a "To be confirmed" marker in dev, and **fails `npm run build`** so drafts can't be released. `ALLOW_LEGAL_PLACEHOLDERS=1 npm run build` builds a preview anyway
-- `src/scripts/form-handler.js` — contact form: validation, reCAPTCHA v3 token, AJAX POST to Formspree, topic pre-select
-- `src/scripts/product.js` — POS mobile menu, screenshot lightbox, demo dialog, legal contents list (demo CTAs are real links to `/contact/?topic=pos-demo`, so they work without JS)
-- `src/styles/` — `tokens.css` (fonts + `:root` tokens), `site.css` (company), `product.css` (POS), `cta.css` (shared button typography). `company.css` / `pos.css` are the layout entry files; they import `cta.css` **last** on purpose so its `.btn` rules override the page styles
-- `public/` — static files (copied to `dist/` as-is): `assets/` (logos, WebP product screenshots, subset WOFF2 fonts, OG image), `favicon/`, `robots.txt`, `site.webmanifest`
-- Brand masters (official files): `public/assets/logo-primary.svg`, `public/assets/logo-primary.png` (2025×500), `public/favicon/favicon.svg` (= `public/assets/symbol.svg`). The favicon PNGs/`.ico` and `og-image.png` are derived from them with sharp
+- Animated mock-ups: `src/lib/{pos,manager,work}-demo.ts` are pure `frame(tick)` functions (ported from the design canvas). Astro renders one static frame (complete without JS / under reduced motion); `src/lib/bind.ts` re-renders elements marked `data-t` / `data-s` / `data-a` / `data-c` / `data-if` on each tick, only while the section is on screen
+- `src/scripts/form-handler.js` — contact form: topic radios, inline validation, reCAPTCHA v3 token, AJAX POST to Formspree, "message sent" panel
+- `src/styles/` — `tokens.css` (self-hosted fonts: Inter and Space Grotesk as variable fonts via @fontsource-variable, preloaded in `BaseLayout`; JetBrains Mono 400/500 via @fontsource; plus `:root` tokens), `base.css` (shared: header/footer, buttons, cards, motion), page CSS imported by each page: `home.css`, `pos.css`, `manager.css`, `work.css`, `contact.css`, `legal.css`
+- `public/` — static files: `assets/` (logos, `og-image.png`), `favicon/`, `robots.txt`, `site.webmanifest`, `_headers`, `_redirects`
+- Brand masters: `public/assets/logo-primary.svg` / `.png` (dark text, for light backgrounds), `public/assets/logo-light.svg` (light text, used on the site), `public/assets/symbol.svg` (the bare symbol). the OG images came with the SEO pack (Nov 2026)
+- Favicons (`public/favicon/`): the official set, the symbol in teal on a dark rounded square: `favicon.svg`, `favicon.ico` (16/32), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (listed in `site.webmanifest`)
 
 ## Key Integrations
 
 - **Formspree** (`https://formspree.io/f/xreaallb`) — contact form backend
-- **Google reCAPTCHA v3** (site key: `6LcWsJAsAAAAAEDbhLEDGfbNHrCn_fQNSNXaOdDN`) — loaded only on `/contact/`. It does not work on localhost (domain not registered)
+- **Google reCAPTCHA v3** (site key in `src/data/site.ts`, passed to the form as `data-sitekey`) — used on `/contact/` and `/pos/demo/`, and loaded by `form-handler.js` only on first interaction with the form (not on page load). It does not work on localhost (domain not registered)
 
 ## SEO
 
-- Each page passes `title`, `description` and `jsonLd` to its layout. `Seo.astro` derives the canonical URL from `site` in `astro.config.mjs`
+- Each page passes `title`, `description`, optional `ogTitle` / `ogDescription` (shorter social copy), `image` and `jsonLd` (a list of nodes from `schema.ts`) to its layout. `Seo.astro` emits one JSON-LD `@graph`, `og:locale en_GB`, `max-image-preview:large`, and derives the canonical URL from `site` in `astro.config.mjs`
+- Open Graph images (1200×630): `public/assets/og-image.png` (company pages), `og-image-pos.png` (Sentio POS, demo, Manager, POS legal), `og-image-work.png` (case study)
+- The POS FAQ (`FAQS` in `src/lib/pos-demo.ts`) feeds both the page and the FAQPage JSON-LD, so they stay in step
+- `public/favicon.ico` is a root copy of `public/favicon/favicon.ico` (browsers and Google request `/favicon.ico`)
 - `src/pages/sitemap.xml.ts` builds a flat `/sitemap.xml` from every page in `src/pages` (404 excluded); `robots.txt` points to it. New pages are picked up automatically
 
 ## Hosting
 
 - Live at **https://sentiologic.site**, served by a **Cloudflare Worker with static assets** (`sentio-website`, Workers Builds), deployed from the `main` branch of https://github.com/slkasun/sentio-web.git
 - Workers Builds settings: build command `npm run build`, deploy command `npx wrangler deploy`, root `/`; Node version from `.node-version`
-- `wrangler.jsonc` uploads `dist/` as assets (unknown URLs serve `404.html`). `public/_headers` sets long cache headers for `/_astro/*` and fonts
+- `wrangler.jsonc` uploads `dist/` as assets (unknown URLs serve `404.html`). `public/_headers` sets security headers (HSTS, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options) on every path, immutable caching for `/_astro/*` (hashed, includes fonts) and one-week caching for `/assets/*` and `/favicon/*` (not hashed). Cloudflare merges headers from overlapping rules, so don't give one path two Cache-Control rules. `public/_redirects` sends the old `/pos/terminal/` and `/pos/admin/` to `/pos/#terminal` / `/pos/#admin` (301) `/work/` and the earlier `/work/vehicle-recovery-platform/` slug to the case study
 
 ## Development
 
@@ -53,8 +59,9 @@ npm run preview   # serve dist/
 
 ## Design Conventions
 
-- Brand tokens in `src/styles/tokens.css`: `--navy #132638`, `--teal #00a99d`, `--deep #00776f`, `--paper #f5f7f4`, `--muted #526473`, `--line #dce5e3`
-- Fonts: `Brand` (DejaVu Sans, regular/bold) and `CTA Sans` (buttons/links), self-hosted as Latin-subset WOFF2
-- Responsive breakpoints: company 1000px / 740px; POS 1050px / 760px
-- Mobile menus use a small JS toggle with `aria-expanded`
-- `prefers-reduced-motion` is respected
+- Dark "futuristic" theme from the design canvas https://claude.ai/artifact/QFBuWdLHh2hwksJ4BD5mDL
+- Tokens in `src/styles/tokens.css`: `--bg #060B13`, `--surface #09121D`, `--ink #E6EEF7`, `--muted #A9BACB`, `--accent #7CF2D2`, `--eyebrow #9FE9D4`; product mock-ups use light POS colours (`--pos-green #0F6E56`)
+- Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (labels), self-hosted via @fontsource (Inter and Space Grotesk are variable fonts, so any weight works)
+- Breakpoints: 860px (company nav collapses), 1200px (POS nav collapses), 760px / 600px / 480px for layout
+- Mobile menus use the toggle in `Header.astro` with `aria-expanded`
+- `prefers-reduced-motion` stops all animation and the mock-up tickers; scroll reveals use `animation-timeline: view()` where supported

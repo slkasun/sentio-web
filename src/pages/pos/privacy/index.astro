@@ -1,22 +1,29 @@
 ---
 import PosLayout from "../../../layouts/PosLayout.astro";
-import LegalDocument from "../../../components/pos/LegalDocument.astro";
+import LegalDocument from "../../../components/LegalDocument.astro";
 import { compiledContent, frontmatter, getHeadings } from "../../../content/legal/privacy.md";
-import { breadcrumbs } from "../../../data/schema";
+import { breadcrumbs, webPage } from "../../../data/schema";
 import { markPlaceholders } from "../../../lib/legal";
 
 const html = markPlaceholders("src/content/legal/privacy.md", await compiledContent(), frontmatter);
 
+const title = "Sentio POS Privacy Policy | sentioLogic";
 const jsonLd = [
-  breadcrumbs([
-    { name: "Sentio POS", path: "/pos/" },
-    { name: "Privacy Policy", path: "/pos/privacy/" },
-  ]),
+  webPage("/pos/privacy/", title, frontmatter.description),
+  breadcrumbs("/pos/privacy/", [{ name: "Sentio POS", path: "/pos/" }, { name: "Privacy Policy", path: "/pos/privacy/" }]),
 ];
 ---
 
-<PosLayout title="Privacy Policy — Sentio POS | SentioLogic" description={frontmatter.description} jsonLd={jsonLd}>
+<PosLayout
+  title={title}
+  description={frontmatter.description}
+  ogTitle="Sentio POS Privacy Policy"
+  ogDescription="How Sentio POS handles merchant, customer and employee information."
+  image="/assets/og-image-pos.png"
+  jsonLd={jsonLd}
+>
   <LegalDocument
+    variant="pos"
     title={frontmatter.title}
     summary={frontmatter.summary}
     effective={frontmatter.effective}

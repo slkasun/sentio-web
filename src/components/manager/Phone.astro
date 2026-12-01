@@ -1,0 +1,19 @@
+---
+/** Phone frame for the Sentio Manager mock-ups: glow, bezel, status bar and app label. */
+interface Props { tone?: "mint" | "blue" | "amber"; label: string }
+const { tone = "mint", label } = Astro.props;
+---
+
+<div class:list={["phone-wrap sl-rv", `phone-wrap--${tone}`]}>
+  <div class="phone-glow" aria-hidden="true"></div>
+  <div class="phone" role="img" aria-label={label}>
+    <div class="phone__screen" aria-hidden="true">
+      <div class="phone__status"><span>9:41</span><span class="notch"></span><span style="letter-spacing: 1px">●●●</span></div>
+      <div class="phone__app">SENTIO MANAGER</div>
+      <div class="phone__body">
+        <slot />
+      </div>
+      <slot name="after" />
+    </div>
+  </div>
+</div>

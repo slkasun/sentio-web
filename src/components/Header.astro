@@ -1,0 +1,75 @@
+---
+/**
+ * Sticky, blurred site header shared by the company site and Sentio POS.
+ * Links collapse into a menu toggle on narrow screens (aria-expanded).
+ */
+interface Link { href: string; label: string; current?: boolean }
+interface Props {
+  links: Link[];
+  cta: { href: string; label: string; primary?: boolean };
+  /** Sentio POS shell: shows "| Sentio POS" after the company logo */
+  product?: { href: string; label: string };
+  label?: string;
+}
+
+const { links, cta, product, label = "Main" } = Astro.props;
+---
+
+<header class:list={["site-header", { "site-header--wide": product }]}>
+  <nav class="bar" aria-label={label}>
+    <div class="brand-group">
+      <a class="brand" href="/" aria-label="sentioLogic home">
+        <img src="/assets/logo-light.svg" alt="sentioLogic" width="186" height="46" />
+      </a>
+      {
+        product && (
+          <>
+            <span class="brand-sep" aria-hidden="true" />
+            <a class="brand-product" href={product.href}>{product.label}</a>
+          </>
+        )
+      }
+    </div>
+    <div class="navlinks" id="site-nav">
+      {links.map((l) => <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}
+    </div>
+    <div class="nav-end">
+      <a class:list={["btn btn--sm", cta.primary ? "btn--primary" : "btn--outline"]} href={cta.href}>{cta.label}</a>
+      <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .brand-group { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .brand-sep { width: 1px; height: 24px; background: rgba(150, 180, 210, 0.3); }
+  .brand-product { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+  .brand-group:has(.brand-product) .brand img { height: 42px; }
+  @media (max-width: 480px) {
+    .brand-group { gap: 10px; }
+    .brand-group:has(.brand-product) .brand img { height: 32px; }
+    .brand-product { font-size: 15px; }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const nav = document.querySelector<HTMLElement>("#site-nav");
+  if (button && nav) {
+    const set = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("open", open);
+    };
+    button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        set(false);
+        button.focus();
+      }
+    });
+  }
+</script>

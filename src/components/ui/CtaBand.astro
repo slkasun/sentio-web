@@ -1,0 +1,14 @@
+---
+/** Grid-backed closing call to action, with a slowly turning dashed ring. */
+interface Props { ring?: "tr" | "bl" }
+const { ring = "tr" } = Astro.props;
+---
+
+<section class="cta-section">
+  <div class="wrap">
+    <div class="cta-band sl-grid">
+      <div class:list={["ring sl-spin", { "ring--bl": ring === "bl" }]} aria-hidden="true"></div>
+      <slot />
+    </div>
+  </div>
+</section>

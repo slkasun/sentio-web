@@ -1,20 +1,59 @@
 ---
 /**
- * Company site layout: brand shell with the sentioLogic header and footer.
+ * Company site layout: sentioLogic header and footer.
+ * `nav="manager"` is the Sentio Manager page's header (Manager link + demo CTA);
+ * `minimal` is the contact page's shell (logo + "Back to site", legal bar only).
  */
 import BaseLayout from "./BaseLayout.astro";
-import SiteHeader from "../components/SiteHeader.astro";
+import Header from "../components/Header.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import "../styles/company.css";
+import { ROUTES } from "../data/site";
 
-type Props = import("astro/types").ComponentProps<typeof BaseLayout>;
+type Props = import("astro/types").ComponentProps<typeof BaseLayout> & {
+  nav?: "company" | "manager";
+  current?: string;
+  minimal?: boolean;
+};
+
+const { nav = "company", current, minimal = false, ...seo } = Astro.props;
+
+const links =
+  nav === "manager"
+    ? [
+        { href: ROUTES.pos, label: "Sentio POS" },
+        { href: ROUTES.manager, label: "Sentio Manager" },
+        { href: ROUTES.work, label: "Work" },
+        { href: "/#services", label: "Services" },
+        { href: "/#about", label: "About Us" },
+      ]
+    : [
+        { href: ROUTES.pos, label: "Sentio POS" },
+        { href: ROUTES.work, label: "Work" },
+        { href: "/#services", label: "Services" },
+        { href: "/#industries", label: "Industries" },
+        { href: "/#about", label: "About Us" },
+      ];
+const cta = nav === "manager" ? { href: ROUTES.demo, label: "Request a Demo" } : { href: ROUTES.contact, label: "Let’s Talk" };
 ---
 
-<BaseLayout {...Astro.props}>
+<BaseLayout {...seo}>
   <slot name="head" slot="head" />
-  <SiteHeader />
+  {
+    minimal ? (
+      <header class="minimal-header">
+        <nav class="wrap" aria-label="Main">
+          <a class="brand" href="/" aria-label="sentioLogic home">
+            <img src="/assets/logo-light.svg" alt="sentioLogic" width="186" height="46" />
+          </a>
+          <a class="back" href="/">Back to site</a>
+        </nav>
+      </header>
+    ) : (
+      <Header links={links.map((l) => ({ ...l, current: l.href === current }))} cta={cta} />
+    )
+  }
   <main id="main">
     <slot />
   </main>
-  <SiteFooter />
+  <SiteFooter minimal={minimal} />
 </BaseLayout>

@@ -1,22 +1,29 @@
 ---
 import PosLayout from "../../../layouts/PosLayout.astro";
-import LegalDocument from "../../../components/pos/LegalDocument.astro";
+import LegalDocument from "../../../components/LegalDocument.astro";
 import { compiledContent, frontmatter, getHeadings } from "../../../content/legal/terms.md";
-import { breadcrumbs } from "../../../data/schema";
+import { breadcrumbs, webPage } from "../../../data/schema";
 import { markPlaceholders } from "../../../lib/legal";
 
 const html = markPlaceholders("src/content/legal/terms.md", await compiledContent(), frontmatter);
 
+const title = "Sentio POS Terms & Conditions | sentioLogic";
 const jsonLd = [
-  breadcrumbs([
-    { name: "Sentio POS", path: "/pos/" },
-    { name: "Terms & Conditions", path: "/pos/terms/" },
-  ]),
+  webPage("/pos/terms/", title, frontmatter.description),
+  breadcrumbs("/pos/terms/", [{ name: "Sentio POS", path: "/pos/" }, { name: "Terms & Conditions", path: "/pos/terms/" }]),
 ];
 ---
 
-<PosLayout title="Terms & Conditions — Sentio POS | SentioLogic" description={frontmatter.description} jsonLd={jsonLd}>
+<PosLayout
+  title={title}
+  description={frontmatter.description}
+  ogTitle="Sentio POS Terms & Conditions"
+  ogDescription="The terms for using Sentio POS and its connected integrations."
+  image="/assets/og-image-pos.png"
+  jsonLd={jsonLd}
+>
   <LegalDocument
+    variant="pos"
     title={frontmatter.title}
     summary={frontmatter.summary}
     effective={frontmatter.effective}

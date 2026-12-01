@@ -1,5 +1,43 @@
-/* sentioLogic brand tokens and typefaces — shared by the company site and Sentio POS. */
-@font-face{font-family:Brand;src:url("/assets/fonts/brand-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Brand;src:url("/assets/fonts/brand-bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"CTA Sans";src:url("/assets/fonts/cta-sans-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
-:root{--navy:#132638;--teal:#00a99d;--deep:#00776f;--paper:#f5f7f4;--muted:#526473;--line:#dce5e3}
+/* sentioLogic design tokens and self-hosted typefaces (Latin subset) — shared by every page. */
+/* Variable fonts: one file per family covers every weight (only the Latin subset is downloaded, via unicode-range) */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+
+:root {
+  --bg: #060b13;
+  --bg-blur: rgba(6, 11, 19, 0.72);
+  --surface: #09121d;
+  --surface-2: #09131f;
+  --surface-3: #0b1522;
+  --ink: #e6eef7;
+  --ink-2: #c4d2e1;
+  --body: #b6c4d3;
+  --muted: #a9bacb;
+  --faint: #8fa3b8;
+  --dim: #7d93a8;
+  --accent: #7cf2d2;
+  --accent-hover: #b8ffec;
+  --accent-ink: #04120d;
+  --accent-glow: rgba(124, 242, 210, 0.35);
+  --eyebrow: #9fe9d4;
+  --line: rgba(124, 242, 210, 0.12);
+  --line-strong: rgba(124, 242, 210, 0.3);
+  --line-2: rgba(150, 180, 210, 0.16);
+  --line-3: rgba(150, 180, 210, 0.22);
+  --warn: #ffc870;
+  --warn-ink: #ffd58f;
+  --error: #ffb4a6;
+  --error-line: #ff9f8e;
+  --teal: #00a99d; /* brand symbol */
+  /* light product mock-ups */
+  --pos-green: #0f6e56;
+  --pos-ink: #1b1f24;
+  --pos-muted: #6b7280;
+  --pos-line: #e5e7eb;
+
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

@@ -1,0 +1,81 @@
+---
+/**
+ * Legal page body for the company site and Sentio POS: hero, contents list and the rendered
+ * Markdown with numbered sections. Unfilled "[placeholder]" fields show as "To be confirmed" markers.
+ */
+import type { MarkdownHeading } from "astro";
+import { isPlaceholder, placeholderLabel } from "../lib/legal";
+import { COMPANY } from "../data/site";
+import "../styles/legal.css";
+
+interface Props {
+  variant: "site" | "pos";
+  title: string;
+  summary: string;
+  effective: string;
+  updated: string;
+  headings: MarkdownHeading[];
+  html: string;
+  related: { href: string; label: string };
+}
+
+const { variant, title, summary, effective, updated, headings, html, related } = Astro.props;
+const sections = headings.filter((h) => h.depth === 2);
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+// Number each section heading ("01 Who we are") to match the contents list
+let i = 0;
+const numbered = html.replace(/<h2 id="([^"]+)">/g, (_m, id) => `<h2 id="${id}"><span class="num">${num(i++)}</span>`);
+
+const tbc = (v: string) => (isPlaceholder(v) ? `To be confirmed: ${placeholderLabel(v)}` : v);
+---
+
+<div class="legal-hero sl-grid">
+  <div class:list={["wrap legal-hero__inner", `legal-hero--${variant}`]}>
+    {variant === "pos" && <a class="legal-back" href="/pos/">← Back to Sentio POS</a>}
+    <span class="eyebrow">{variant === "pos" ? "// Legal · Sentio POS" : "// Legal"}</span>
+    <h1>{title}</h1>
+    {
+      variant === "site" ? (
+        <>
+          <div class="legal-meta">
+            <span>Last updated {tbc(updated)}</span>
+            <span aria-hidden="true">·</span>
+            <span>{COMPANY.legalName} · {COMPANY.regNo}</span>
+            <span aria-hidden="true">·</span>
+            <a href={related.href}>{related.label}</a>
+          </div>
+          <p class="legal-lede">{summary}</p>
+        </>
+      ) : (
+        <>
+          <p class="legal-lede">{summary}</p>
+          <div class="legal-pills">
+            <span>Effective date · {tbc(effective)}</span>
+            <span>Last updated · {tbc(updated)}</span>
+            <a href={related.href}>Also read: {related.label}</a>
+          </div>
+        </>
+      )
+    }
+  </div>
+</div>
+
+<div class="wrap legal-layout">
+  <nav class="legal-toc" aria-label={variant === "site" ? "On this page" : "Contents"}>
+    <span class="mono">{variant === "site" ? "ON THIS PAGE" : "CONTENTS"}</span>
+    <ol>
+      {
+        sections.map((h, i) => (
+          <li>
+            <a href={`#${h.slug}`}>
+              <span class="mono">{num(i)}</span>
+              <span>{h.text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <article class="legal" set:html={numbered} />
+</div>

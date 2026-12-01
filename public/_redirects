@@ -1,0 +1,11 @@
+# Sentio POS terminal and admin pages are now sections of /pos/
+/pos/terminal/  /pos/#terminal  301
+/pos/terminal   /pos/#terminal  301
+/pos/admin/     /pos/#admin     301
+/pos/admin      /pos/#admin     301
+# Earlier slug of the case study
+/work/vehicle-recovery-platform/  /work/vehicle-recovery-marketplace/  301
+/work/vehicle-recovery-platform   /work/vehicle-recovery-marketplace/  301
+# "Work" currently has a single case study
+/work/          /work/vehicle-recovery-marketplace/  302
+/work           /work/vehicle-recovery-marketplace/  302

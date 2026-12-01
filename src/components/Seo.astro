@@ -1,10 +1,14 @@
 ---
 /**
  * Per-page SEO tags: title, description, canonical, Open Graph, Twitter and JSON-LD.
+ * `jsonLd` is a list of schema.org nodes (see src/data/schema.ts); they are emitted as one @graph.
  */
 interface Props {
   title: string;
   description: string;
+  /** Shorter social-sharing title and description (default to title/description) */
+  ogTitle?: string;
+  ogDescription?: string;
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
@@ -15,35 +19,39 @@ interface Props {
 const {
   title,
   description,
+  ogTitle = title,
+  ogDescription = description,
   image = "/assets/og-image.png",
-  imageAlt = "sentioLogic logo",
+  imageAlt = ogTitle,
   type = "website",
   noindex = false,
   jsonLd = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+const graph = jsonLd.length
+  ? JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd.map(({ "@context": _, ...node }) => node) })
+  : null;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 {!noindex && <link rel="canonical" href={canonical} />}
-<meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content="SentioLogic" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:site_name" content="sentioLogic" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
 <meta name="twitter:image" content={imageUrl} />
-<meta name="twitter:image:alt" content={imageAlt} />
 
-{jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+{graph && <script type="application/ld+json" set:html={graph} />}

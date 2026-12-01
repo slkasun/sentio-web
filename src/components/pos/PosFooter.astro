@@ -1,26 +1,48 @@
 ---
+/**
+ * Sentio POS footer: legal pills, product links and the company legal bar.
+ */
+import { COMPANY, ROUTES } from "../../data/site";
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <a href="/pos/" class="product-logo"><img src="/assets/symbol.svg" alt="" width="35" height="42" loading="lazy" />Sentio <span>POS</span></a>
-      <div class="foot-links">
-        <a href="/pos/">Overview</a>
-        <a href="/pos/terminal/">POS Terminal</a>
-        <a href="/pos/admin/">Web Admin Portal</a>
-        <a href="/contact/?topic=pos-demo">Request a Demo</a>
-        <a href="/">SentioLogic ↗</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <div class="foot-legal">
-        <span>© {year} SentioLogic. All rights reserved.</span>
-        <a href="/pos/privacy/">Privacy Policy</a>
-        <a href="/pos/terms/">Terms &amp; Conditions</a>
-      </div>
-      <span>Product screens show design previews with sample data.</span>
+<footer class="site-footer pos-footer">
+  <div class="wrap pos-footer__top">
+    <nav class="pos-footer__legal" aria-label="Legal">
+      <span class="mono">LEGAL</span>
+      <a href={ROUTES.posPrivacy}>Privacy Policy</a>
+      <a href={ROUTES.posTerms}>Terms &amp; Conditions</a>
+    </nav>
+    <nav class="pos-footer__links" aria-label="Sentio POS">
+      <a href="/pos/#overview">Overview</a>
+      <a href="/pos/#operations">Inventory &amp; Payroll</a>
+      <a href="/pos/#integrations">Integrations</a>
+      <a href={ROUTES.manager}>Manager App</a>
+      <a href={ROUTES.demo}>Request a Demo</a>
+    </nav>
+  </div>
+  <div class="wrap pos-footer__mid">
+    <p>
+      © Copyright {year} sentioLogic All Rights Reserved. <a href={ROUTES.posPrivacy}>Privacy Policy</a> · <a href={ROUTES.posTerms}>Terms &amp; Conditions</a>
+    </p>
+    <p>Part of <a href="/">sentioLogic</a></p>
+  </div>
+  <div class="legal-bar">
+    <div class="wrap">
+      <span>{COMPANY.legalName} · Company Reg. No. {COMPANY.regNo}</span>
+      <span>{COMPANY.incorporation}</span>
     </div>
   </div>
 </footer>
+
+<style>
+  .pos-footer__top { padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+  .pos-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pos-footer__legal span { font-size: 11px; letter-spacing: .12em; color: var(--dim); margin-right: 6px; }
+  .pos-footer__legal a { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 14px; display: inline-flex; align-items: center; }
+  .pos-footer__links { display: flex; flex-wrap: wrap; gap: 12px 22px; font-size: 14px; }
+  .pos-footer__links a, .pos-footer__mid a { color: var(--ink-2); }
+  .pos-footer__links a:hover, .pos-footer__mid a:hover { color: var(--accent); }
+  .pos-footer__mid { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; font-size: 14px; color: var(--faint); }
+</style>

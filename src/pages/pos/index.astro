@@ -1,183 +1,781 @@
 ---
 import PosLayout from "../../layouts/PosLayout.astro";
-import Screen from "../../components/pos/Screen.astro";
-import DemoLink from "../../components/pos/DemoLink.astro";
-import DemoCta from "../../components/pos/DemoCta.astro";
-import { posSoftwareApplication } from "../../data/schema";
+import CtaBand from "../../components/ui/CtaBand.astro";
+import Check from "../../components/ui/Check.astro";
+import { posSoftware, POS_SOFTWARE_ID, faqPage, breadcrumbs, webPage } from "../../data/schema";
+import { ROUTES } from "../../data/site";
+import { binder } from "../../lib/bind";
+import { staticFrame, MENU, PAY_METHODS, MARQUEE, ADMIN_TABS, OPS_TABS, STAGES, REC_ROWS, PERMS, FAQS, fmt } from "../../lib/pos-demo";
+import "../../styles/pos.css";
 
-const faqs = [
+const V = staticFrame();
+const { g, t, s, a, c, show } = binder(V);
+const ORDER = [0, 5, 2, 3, 8, 1].map((i, k) => ({ name: MENU[i][0], qty: k === 0 ? 2 : 1, price: fmt(MENU[i][1] * (k === 0 ? 2 : 1)) }));
+const ROUND_TABLES = V.floor.tables.map((_, i) => i);
+
+const tick = '<path d="M5 12l5 5L20 7"></path>';
+const integrations = [
   {
-    q: "Are the POS and Admin Portal separate products?",
-    a: "No. They are two parts of Sentio POS: the terminal is for day-to-day service, while the Web Admin Portal handles administration and reporting.",
+    name: "Uber Eats", status: "COMING SOON", hot: true,
+    icon: '<path d="M4 7h16l-1.5 12h-13z"></path><path d="M9 7a3 3 0 0 1 6 0"></path><path d="M9 12h6"></path>',
+    copy: "Orders your staff accept in the Uber Eats app appear in Sentio POS, ready for the kitchen, with no re-keying.",
+    points: ["Accepted orders appear on the POS", "Accept on the POS to print the KOT", "Mark as handed over to close the order"],
   },
   {
-    q: "Can I manage more than one outlet?",
-    a: "The Admin Portal includes outlet settings, product availability by outlet and outlet-based reporting. We can walk through your outlet structure during a demo.",
+    name: "Google Calendar Sync", status: "AVAILABLE", live: true,
+    icon: '<rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path>',
+    copy: "Reservations made in Sentio POS appear in the Google Calendar your team already uses.",
+    points: ["Bookings added automatically", "Guest name, party size, table and notes", "Disconnect at any time"],
   },
   {
-    q: "How much does Sentio POS cost?",
-    a: "Contact SentioLogic to discuss pricing, setup and the configuration your business needs. We have not published fixed plans on this site.",
-  },
-  {
-    q: "What about delivery, loyalty and split bills?",
-    a: "These belong to the product roadmap and are not presented as part of the current core offering here. Ask us about their availability and planned rollout.",
-  },
-  {
-    q: "Can we use our existing hardware?",
-    a: "Share your terminal, printer and customer-display models when you enquire. We will discuss compatibility and setup requirements for your environment.",
+    name: "MCP Server for AI Assistants", status: "COMING SOON",
+    icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path><circle cx="19" cy="6" r="2.5"></circle>',
+    copy: "Connect an AI assistant to your merchant account and ask about your business in plain language.",
+    points: ["Orders, sales values and items sold", "Compare outlets and time periods", "Works with assistants that support MCP"],
   },
 ];
+const local = [
+  ["LKR", "Rupee billing, VAT & service charge", "Bills in Rs with configurable taxes and service charge, thermal receipts and KOT printing."],
+  ["QR", "LankaQR, cards & local wallets", "Set up cash, Visa, Master, Amex, bank transfer, LankaQR and other payment methods per outlet."],
+  ["EPF · ETF", "Sri Lankan payroll", "EPF 8% and 12%, ETF 3% and APIT, with attendance, leave, advances and payslips."],
+  ["MULTI-OUTLET", "Every branch, one portal", "Outlet-level menus, prices, staff and reports, whether you run one café or a chain of branches."],
+];
+const opsChips = ["Purchase orders", "Goods received notes", "Stocktake & variance", "Wastage", "Low-stock alerts", "Recipe depletion", "Attendance", "Leave approval", "Salary advances", "Payslips"];
 
+const path = "/pos/";
+const title = "Restaurant POS System in Sri Lanka | Sentio POS";
+const description =
+  "End-to-end restaurant POS and management system: billing, tables, KOT, inventory, recipe costing and EPF/ETF payroll, with a Web Admin Portal for every outlet.";
 const jsonLd = [
-  posSoftwareApplication,
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
+  posSoftware,
+  webPage(path, title, description, "WebPage", { mainEntity: { "@id": POS_SOFTWARE_ID }, breadcrumb: { "@id": `https://sentiologic.site${path}#breadcrumb` } }),
+  faqPage(path, FAQS),
+  breadcrumbs(path, [{ name: "Sentio POS", path }]),
 ];
 ---
 
 <PosLayout
-  current="overview"
-  title="Sentio POS — Restaurant operations, connected | SentioLogic"
-  description="Discover Sentio POS: a restaurant terminal and Web Admin Portal for dine-in, takeaway, billing, outlet management and reporting."
+  title={title}
+  description={description}
+  ogTitle="Sentio POS | Restaurant POS and management system"
+  ogDescription="Billing, tables, KOT, inventory, recipe costing and payroll in one restaurant POS, with a Web Admin Portal for every outlet."
+  image="/assets/og-image-pos.png"
   jsonLd={jsonLd}
 >
-  <section class="hero dark">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Restaurant POS + Web Admin Portal</div>
-        <h1>Every order.<br />Every outlet.<br /><em>One clearer view.</em></h1>
-        <p>
-          Bring front-of-house service and back-office control together. Sentio POS helps your team take orders, settle
-          bills and manage the details behind a well-run restaurant.
-        </p>
-        <div class="actions">
-          <DemoLink variant="white" />
-          <a href="#explore" class="link">Explore the Product ↓</a>
-        </div>
-        <p class="mini-note">Built for dine-in and takeaway operations.</p>
+  <!-- HERO -->
+  <section id="overview" class="pos-hero sl-grid">
+    <div class="wrap pos-hero__copy">
+      <p class="badge"><span class="dot sl-pulse"></span>Restaurant POS and management system</p>
+      <h1 class="pos-hero__title">Every order. Every outlet.<br /><span class="glow">One clearer view.</span></h1>
+      <p class="lede">Sentio POS is an end-to-end restaurant management system. It covers billing, tables, kitchen tickets, inventory, recipe costing and payroll, with a Web Admin Portal for every outlet.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={ROUTES.demo}>Request a Demo</a>
+        <a class="btn btn--ghost" href="#terminal">Explore the Product</a>
       </div>
-      <Screen class="hero-shot" src="/assets/pos-billing.webp" title="Sentio POS order and billing screen" width={1280} height={800} eager />
+    </div>
+
+    <div class="wrap pos-hero__device" data-demo="floor">
+      <div class="device sl-tilt">
+        <div class="screen" role="img" aria-label="Sentio POS table floor: tables change between available, occupied and reserved as service runs">
+          <div class="sl-scan" aria-hidden="true"></div>
+          <div class="scroll-x" aria-hidden="true">
+            <div class="floor">
+              <div class="ui-bar">
+                <span><b>Sentio POS</b> <span class="ui-muted">· Main Street outlet · Select table</span></span>
+                <span style="display: flex; gap: 10px; align-items: center"><span class="ui-btn">New Takeaway Order</span><span class="ui-pill">Shift: N. Silva</span><span class="ui-avatar">N</span></span>
+              </div>
+              <div class="ui-seg floor__tabs"><span class="on">Dine-in</span><span>Takeaway</span><span>Delivery</span><span class="adv">Advance</span><span class="app">App Orders</span></div>
+              <div class="floor__head">
+                <div class="floor__areas"><span class="on">Ground floor</span><span>Terrace</span><span>Private Room</span></div>
+                <div class="floor__legend">
+                  <span>● <span style="color: #0F6E56">Available</span> <span {...t("floor.avail")}>{g("floor.avail")}</span></span>
+                  <span>● <span style="color: #B42318">Occupied</span> <span {...t("floor.occ")}>{g("floor.occ")}</span></span>
+                  <span>● <span style="color: #8A5A00">Reserved</span> <span {...t("floor.res")}>{g("floor.res")}</span></span>
+                </div>
+              </div>
+              <div class="floor__grid">
+                {
+                  ROUND_TABLES.map((i) => (
+                    <div class="tbl sl-ease" {...s({ background: `floor.tables.${i}.bg`, "border-color": `floor.tables.${i}.bd` })}>
+                      <b>{g(`floor.tables.${i}.name`)}</b>
+                      <span class="ui-muted">{g(`floor.tables.${i}.seats`)}</span>
+                      <span {...t(`floor.tables.${i}.status`)} {...s({ color: `floor.tables.${i}.fg` })}>{g(`floor.tables.${i}.status`)}</span>
+                      <b class="amt" {...show(`floor.tables.${i}.occ`)} {...t(`floor.tables.${i}.amt`)}>{g(`floor.tables.${i}.amt`)}</b>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="toast-col" style="left: -4px; top: 40%" aria-hidden="true">
+        {
+          ["floor.evA", "floor.evB"].map((when) => (
+            <div class="toast toast--hot sl-pop" {...show(when)}>
+              <span class="ico"><Check /></span>
+              <span><b {...t("floor.ev.k")}>{g("floor.ev.k")}</b><small {...t("floor.ev.d")}>{g("floor.ev.d")}</small></span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="toast-col" style="right: -4px; top: 18%" aria-hidden="true">
+        {
+          ["floor.evB", "floor.evA"].map((when) => (
+            <div class="toast sl-pop" {...show(when)}>
+              <span class="pip sl-pulse"></span>
+              <span><b {...t("floor.ev2.k")}>{g("floor.ev2.k")}</b><small {...t("floor.ev2.d")}>{g("floor.ev2.d")}</small></span>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <div class="strip">
+  <!-- TWO ENVIRONMENTS -->
+  <section class="section">
     <div class="wrap">
-      <span>Dine-in & takeaway</span><span>Payments & billing</span><span>Reservations & advances</span><span>Outlet administration</span>
-    </div>
-  </div>
-
-  <section class="section wrap" id="explore">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">One product. Two working environments.</div>
-        <h2>On the floor.<br />Behind the business.</h2>
+      <div class="sec-head sl-rv" style="margin-bottom: 44px">
+        <span class="eyebrow">// One product</span>
+        <h2 class="h2" style="font-size: clamp(34px, 4vw, 56px)">Two working environments, one source of truth.</h2>
       </div>
-      <p>
-        The terminal supports the pace of service. The web portal puts product setup, outlet controls and reporting in the
-        hands of the people managing the business.
-      </p>
-    </div>
-    <div class="product-pair">
-      <article class="product-card">
-        <span class="eyebrow">01 / For your service team</span>
-        <h3>POS Terminal</h3>
-        <p>From the first order to the final bill, keep the next action within reach.</p>
-        <div class="screen card-image">
-          <img width="1280" height="800" src="/assets/pos-billing.webp" alt="Sentio POS billing interface" loading="lazy" decoding="async" />
-        </div>
-        <a class="link" href="/pos/terminal/">Explore the POS Terminal ↗</a>
-      </article>
-      <article class="product-card">
-        <span class="eyebrow">02 / For your management team</span>
-        <h3>Web Admin Portal</h3>
-        <p>Organise your products, configure outlets and review the numbers.</p>
-        <div class="screen card-image">
-          <img width="1226" height="1440" src="/assets/admin-dashboard.webp" alt="Sentio POS Admin Portal dashboard" loading="lazy" decoding="async" />
-        </div>
-        <a class="link" href="/pos/admin/">Explore the Admin Portal ↗</a>
-      </article>
+      <div class="envs">
+        <a class="env card sl-card sl-rv" href="#terminal">
+          <div class="bg-layer sl-dots" style="opacity: .5" aria-hidden="true"></div>
+          <span class="mono">ENV 01 · FOR SERVICE TEAMS</span>
+          <h3>POS Terminal</h3>
+          <p>Tables, takeaway, kitchen tickets and payment on one fast screen, from the first order to the final bill.</p>
+          <span class="go">See it in action</span>
+        </a>
+        <a class="env card sl-card sl-rv" href="#admin">
+          <div class="bg-layer sl-dots" style="opacity: .5" aria-hidden="true"></div>
+          <span class="mono">ENV 02 · FOR MANAGEMENT</span>
+          <h3>Web Admin Portal</h3>
+          <p>Product organisation, outlet configuration and reporting. Control every outlet from the browser.</p>
+          <span class="go">See it in action</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="section tint">
-    <div class="wrap split">
-      <div class="copy">
-        <div class="eyebrow">A service flow that makes sense</div>
-        <h2>From table to payment,<br />keep the details together.</h2>
-        <p>
-          Work with dine-in tables and takeaway orders in a purpose-built terminal. Keep customer details, order items and
-          settlement close to the task at hand.
-        </p>
-        <ul class="list">
-          <li>Navigate floors, tables and private rooms</li>
-          <li>Manage order items, quantities and discounts</li>
-          <li>Handle kitchen tickets and printed bills</li>
+  <!-- 01 SERVICE FLOW -->
+  <section id="terminal" class="section">
+    <div class="wrap feature">
+      <div class="feature__copy sl-rv">
+        <span class="eyebrow">01 · Service flow</span>
+        <h2 class="h2-sm">Take the order at the speed of service.</h2>
+        <p class="copy">Tap a product and it lands on the ticket. Service charge and VAT settle themselves, and the kitchen gets its ticket the moment you send it.</p>
+        <ul class="checks">
+          <li><Check />Dine-in tables and takeaway orders</li>
+          <li><Check />Floors, tables and private rooms</li>
+          <li><Check />Order items and discounts</li>
+          <li><Check />Kitchen tickets and printed bills</li>
         </ul>
-        <a class="link" href="/pos/terminal/">See the Service Workflow ↗</a>
       </div>
-      <Screen src="/assets/pos-orders.webp" title="Dine-in table and floor overview" width={1280} height={800} />
+      <div class="feature__demo sl-rv" data-demo="bill">
+        <div class="device device--md">
+          <div class="screen" role="img" aria-label="POS billing screen: items are added to a table ticket, totals update with service charge and VAT, and the order is sent to the kitchen">
+            <div class="scroll-x" aria-hidden="true">
+              <div class="bill">
+                <div class="bill__bar">
+                  <span class="ui-btn">← Back To Tables</span>
+                  <b style="font-size: 15px">Sentio POS</b>
+                  <span class="ui-muted">| Dine-in · Table 4 · Ticket #7</span>
+                  <span class="ui-pill" style="margin-left: auto">Shift: N. Silva</span>
+                </div>
+                <div class="bill__body">
+                  <div class="bill__menu">
+                    <div class="bill__search">Search all products or categories…</div>
+                    <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px"><b style="font-size: 22px">Mains</b><span class="ui-muted" style="font-size: 12px">12 products</span></div>
+                    <div class="bill__grid">
+                      {
+                        MENU.map((m, i) => (
+                          <div class="dish sl-ease" {...s({ background: `bill.menu.${i}.bg`, "border-color": `bill.menu.${i}.bd` })}>
+                            <b>{m[0]}</b>
+                            <span>
+                              <b class="price">{fmt(m[1])}</b>
+                              <span class="plus sl-ease" {...s({ background: `bill.menu.${i}.plusBg`, color: `bill.menu.${i}.plusFg`, "box-shadow": `bill.menu.${i}.ring` })}>+</span>
+                            </span>
+                          </div>
+                        ))
+                      }
+                    </div>
+                  </div>
+                  <div class="ticket">
+                    <div style="padding: 14px 16px 8px">
+                      <b style="font-size: 17px">Current order</b>
+                      <div class="ui-muted" style="font-size: 11px; margin-top: 3px"><span {...t("bill.count")}>{g("bill.count")}</span> · 2 Covers · M. Gunawardena</div>
+                    </div>
+                    <div class="ticket__lines">
+                      {
+                        ORDER.map((o, k) => (
+                          <div class="line sl-ease" {...s({ background: `bill.items.${k}.bg`, opacity: `bill.items.${k}.op`, transform: `bill.items.${k}.tf` })}>
+                            <span class="sent sl-ease" title="Sent to kitchen" {...s({ opacity: `bill.items.${k}.sentOp` })} />
+                            <span class="nm">{o.name}</span>
+                            <span class="qty"><span>−</span><span>{o.qty}</span><span>+</span></span>
+                            <b>{o.price}</b>
+                          </div>
+                        ))
+                      }
+                      <div class="sl-ease" {...s({ opacity: "bill.sentOp" }, "padding: 8px; font-size: 10px; color: #0F6E56")}>● Sent to kitchen · KOT printed</div>
+                    </div>
+                    <div class="ticket__sum">
+                      <span><span>Subtotal</span><span {...t("bill.sub")}>{g("bill.sub")}</span></span>
+                      <span><span>Service charge (10%)</span><span {...t("bill.sc")}>{g("bill.sc")}</span></span>
+                      <span><span>VAT (8%)</span><span {...t("bill.vat")}>{g("bill.vat")}</span></span>
+                      <span class="total"><b>Total</b><b {...t("bill.total")}>{g("bill.total")}</b></span>
+                    </div>
+                    <div class="ticket__acts">
+                      <span>Customer</span>
+                      <span class="pay">Payment</span>
+                      <span>Print</span>
+                      <span {...c({ "ui-ring": "bill.kitchenRing" }, "sl-ease")} {...s({ background: "bill.kitchenBg", color: "bill.kitchenFg", "border-color": "bill.kitchenBd" })}>Kitchen</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="caption" aria-hidden="true" {...t("bill.stage")}>{g("bill.stage")}</div>
+      </div>
     </div>
   </section>
 
-  <section class="section wrap">
-    <div class="split reverse">
-      <div class="copy">
-        <div class="eyebrow">A clearer view of the business</div>
-        <h2>The detail behind<br />every trading day.</h2>
-        <p>
-          Use the Admin Portal to organise products, manage access and review sales across outlets. Go from an overview to
-          the report you need.
-        </p>
-        <ul class="list">
-          <li>Product categories and outlet availability</li>
-          <li>Sales summaries and report exports</li>
-          <li>User roles and outlet settings</li>
-        </ul>
-        <a class="link" href="/pos/admin/">See the Management Tools ↗</a>
+  <!-- 02 SETTLE -->
+  <section class="section">
+    <div class="wrap feature feature--rev">
+      <div class="feature__demo sl-rv" data-demo="pay">
+        <div class="device device--md">
+          <div class="screen" role="img" aria-label="Payment screen: a Rs 4,800 bill is settled with Visa and cash, the balance updates and change is shown">
+            <div class="scroll-x" aria-hidden="true">
+              <div class="payui">
+                <div class="ui-bar" style="justify-content: flex-start; gap: 14px; padding: 14px 18px"><span class="ui-muted">← Back To Bill</span><b>Payment</b><span style="margin-left: auto; color: #4B5563">N. Silva</span></div>
+                <div class="payui__body">
+                  <div class="payui__left">
+                    <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 12px"><b style="font-weight: 600">Select payment method</b><span class="ui-muted" style="font-size: 11px">Manage in Settings</span></div>
+                    <div class="methods">
+                      {
+                        PAY_METHODS.map((m, i) => (
+                          <div class="method sl-ease" {...s({ background: `pay.methods.${i}.bg`, color: `pay.methods.${i}.fg`, "border-color": `pay.methods.${i}.bd`, transform: `pay.methods.${i}.tf` })}>{m}</div>
+                        ))
+                      }
+                    </div>
+                    <div style="font-size: 12px; color: #4B5563; margin: 18px 0 8px">Payment amount · tap denominations to add</div>
+                    <div class="amount sl-ease" {...t("pay.input")}>{g("pay.input")}</div>
+                    <div class="denoms"><span class="full">Full Amount</span><span>Rs 100</span><span>Rs 500</span><span>Rs 1,000</span><span>Rs 2,000</span><span>Rs 5,000</span></div>
+                  </div>
+                  <div class="payui__right">
+                    <b style="font-size: 14px; font-weight: 600">Order details</b>
+                    <span class="ui-muted">Table 6 · 2 covers · Order #A-1042</span>
+                    <div class="sumbox" style="background: #E8F1FC">
+                      <span><span>Subtotal</span><span>Rs 4,650</span></span>
+                      <span><span>Discount</span><span style="color: #0F6E56">− Rs 200</span></span>
+                      <span><span>Service charge (10%)</span><span>Rs 445</span></span>
+                      <span><span>VAT (8%)</span><span>Rs 224</span></span>
+                      <span style="color: #1B1F24; font-size: 15px; margin-top: 2px"><span>Bill total</span><b>Rs 4,800</b></span>
+                    </div>
+                    <b style="font-size: 13px; font-weight: 600; margin-top: 4px">Payments applied</b>
+                    <div class="applied">
+                      <div class="sl-in" {...show("pay.visa")}><span>Visa<br /><small>Added now</small></span><b style="font-size: 14px">Rs 3,000</b></div>
+                      <div class="sl-in" {...show("pay.cash")}><span>Cash<br /><small>Added now</small></span><b style="font-size: 14px">Rs 2,000</b></div>
+                    </div>
+                    <div class="sumbox" style="background: #FBEFCB">
+                      <span><span>Paid so far</span><span {...t("pay.paid")}>{g("pay.paid")}</span></span>
+                      <div class="progress"><div class="sl-ease" {...s({ width: "pay.pct" })} /></div>
+                      <span style="color: #0F6E56; font-size: 14px"><b {...t("pay.balLabel")}>{g("pay.balLabel")}</b><b {...t("pay.bal")}>{g("pay.bal")}</b></span>
+                    </div>
+                    <div {...c({ "ui-ring": "pay.btnRing" }, "complete-btn sl-ease")} {...s({ opacity: "pay.btnOp" })}>Complete Payment · Return Rs 200 Change</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="done sl-fade" {...show("pay.done")} aria-hidden="true">
+              <span class="tick"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6"><path class="sl-check" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+              <b style="font-size: 24px">Payment complete</b>
+              <span style="color: #4B5563; font-size: 15px">Visa + Cash · Change due Rs 200 · Receipt printing</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <Screen src="/assets/admin-report.webp" title="Sales Summary Report by outlet" width={1440} height={1024} />
+      <div class="feature__copy sl-rv">
+        <span class="eyebrow">02 · Settle</span>
+        <h2 class="h2-sm">Split it any way the table wants.</h2>
+        <p class="copy">Mix card, cash, QR and bank transfers on one bill. Apply discounts and advances, and the balance and change update as each payment lands.</p>
+        <div class="tiles"><span>Payment methods</span><span>Discounts</span><span>Advances</span><span>Receipts</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="section tint">
+  <!-- PAYMENT METHOD MARQUEE -->
+  <section class="pay-marquee" aria-label="Payment methods">
+    <p class="sl-rv">CONFIGURE THE PAYMENT METHODS YOUR OUTLETS ACCEPT</p>
+    <div class="rail sl-fadeedge">
+      <div class="track sl-marq">
+        {MARQUEE.map((m) => <span>{m}</span>)}
+        {MARQUEE.map((m) => <span aria-hidden="true">{m}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 WEB ADMIN PORTAL -->
+  <section id="admin" class="section" data-demo="admin">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">From setup to close</div>
-          <h2>A connected working day.</h2>
+      <div class="sec-head sec-head--split sl-rv" style="margin-bottom: 36px">
+        <div style="max-width: 680px">
+          <span class="eyebrow">03 · Web Admin Portal</span>
+          <h2 class="h2" style="font-size: clamp(34px, 4vw, 56px)">Run every outlet from one console.</h2>
         </div>
-        <p>Two interfaces, organised around the responsibilities of your team.</p>
+        <div class="tablist" role="tablist" aria-label="Admin modules">
+          {
+            ADMIN_TABS.map((label, i) => (
+              <button type="button" role="tab" id={`admin-tab-${i}`} aria-controls="admin-panel" data-pick={`adminTab:${i}`} class="sl-ease" {...a({ "aria-selected": `admin.tabs.${i}.sel` })} {...s({ background: `admin.tabs.${i}.bg`, color: `admin.tabs.${i}.fg` })}>
+                {label}
+                <span class="bar sl-ease" {...s({ width: `admin.tabs.${i}.prog` })} />
+              </button>
+            ))
+          }
+        </div>
       </div>
-      <div class="steps">
-        <article><b>01 / PREPARE</b><h3>Set up the essentials.</h3><p>Products, categories, outlets, permissions and printers.</p></article>
-        <article><b>02 / SERVE</b><h3>Keep orders moving.</h3><p>Dine-in tables, takeaway orders and kitchen tickets.</p></article>
-        <article><b>03 / SETTLE</b><h3>Finish the transaction.</h3><p>Payment methods, discounts, advances and receipts.</p></article>
-        <article><b>04 / REVIEW</b><h3>Understand the day.</h3><p>Shift closing, day-end workflows and sales reports.</p></article>
+      <div class="device device--lg sl-rv">
+        <div class="screen" id="admin-panel" role="tabpanel" aria-label="Web Admin Portal preview">
+          <div class="scroll-x">
+            <div class="console">
+              <div class="side" aria-hidden="true">
+                <div class="logo"><i>S</i><b>Sentio POS</b></div>
+                <span class="sl-ease" {...s({ background: "admin.side.dash" })}>Dashboard</span>
+                <span>User Management</span>
+                <span class="sl-ease" {...s({ background: "admin.side.roles" })}>Roles &amp; Permissions</span>
+                <span>Product Management</span>
+                <span>Reports</span>
+                <span class="indent sl-ease" {...s({ background: "admin.side.sales" })}>Sales Summary</span>
+                <span>Reservations</span>
+                <span>Settings</span>
+                <span class="sub">Floors And Tables</span>
+                <span class="sub">Order Channels</span>
+                <span class="sub">Taxes &amp; Service Charge</span>
+                <span class="sub">Printer &amp; Receipt Settings</span>
+              </div>
+              <div class="main">
+                <div class="main__bar"><b {...t("admin.title")}>{g("admin.title")}</b><span style="padding: 6px 12px; border: 1px solid #E5E7EB; border-radius: 6px; font-size: 12px">N. Silva</span></div>
+
+                <div class="pane sl-fade" {...show("admin.dash")}>
+                  <div class="toolbar"><span class="go">Today</span><span>Yesterday</span><span>Last 7 Days</span><span>This Month</span><span style="margin-left: auto">All Outlets</span></div>
+                  <div class="grid4">
+                    <div class="ui-kpi"><small>Total Sale</small><b class="sl-ease" {...t("admin.kpiSale")}>{g("admin.kpiSale")}</b><em {...t("admin.kpiInv")}>{g("admin.kpiInv")}</em></div>
+                    <div class="ui-kpi"><small>Avg Bill Value</small><b>Rs 1,240</b><em>142 Bills</em></div>
+                    <div class="ui-kpi"><small>Discounts Given</small><b>Rs 18,600</b><em>24 invoices</em></div>
+                    <div class="ui-kpi"><small>Cancelled Payments</small><b>Rs 6,200</b><em>3 invoices</em></div>
+                  </div>
+                  <div class="chart">
+                    <div style="display: flex; justify-content: space-between; font-size: 13px"><b style="font-weight: 600">Sales By Time</b><span style="padding: 4px 10px; border-radius: 6px; background: #E3F3EC; color: #0F6E56; font-size: 11px">Peak: 8pm–9pm · Rs 71,000</span></div>
+                    <svg viewBox="0 0 900 160" width="100%" height="160" role="img" aria-label="Line chart of sales by hour, rising through the evening to a peak between 8pm and 9pm" style="margin-top: 6px">
+                      <path class="sl-area" d="M0,150 L40,150 80,150 120,150 160,150 200,149 240,146 280,140 320,132 360,125 400,120 440,116 480,114 520,116 560,118 600,117 640,111 680,102 720,88 760,64 800,72 840,98 880,130 900,138 L900,160 L0,160 Z" fill="rgba(31,166,122,.14)"></path>
+                      <polyline class="sl-draw" points="0,150 40,150 80,150 120,150 160,150 200,149 240,146 280,140 320,132 360,125 400,120 440,116 480,114 520,116 560,118 600,117 640,111 680,102 720,88 760,64 800,72 840,98 880,130 900,138" fill="none" stroke="#1FA67A" stroke-width="2.5" stroke-linejoin="round"></polyline>
+                      <circle class="sl-area" cx="760" cy="64" r="6" fill="#0F6E56"></circle>
+                    </svg>
+                    <div class="chart__axis"><span>12a</span><span>3a</span><span>6a</span><span>9a</span><span>12p</span><span>3p</span><span>6p</span><span>9p</span><span>11p</span></div>
+                  </div>
+                  <div class="grid2">
+                    <div class="donut">
+                      <svg viewBox="0 0 36 36" width="96" height="96" role="img" aria-label="Sales by channel: dine-in 42%, takeaway 28%, delivery 15%, online 15%">
+                        <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#EEF0F2" stroke-width="5"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#6E5FE0" stroke-width="5" stroke-dasharray="42 58" stroke-dashoffset="25"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#1FA67A" stroke-width="5" stroke-dasharray="28 72" stroke-dashoffset="-17"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#D9622B" stroke-width="5" stroke-dasharray="15 85" stroke-dashoffset="-45"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#C93D72" stroke-width="5" stroke-dasharray="15 85" stroke-dashoffset="-60"></circle>
+                      </svg>
+                      <ul>
+                        <li style="margin-bottom: 2px"><b style="font-size: 13px; font-weight: 600">Sales By Channel</b></li>
+                        <li><span><span style="color: #6E5FE0">●</span> Dine-in</span><span>Rs 204,000 · 42%</span></li>
+                        <li><span><span style="color: #1FA67A">●</span> Takeaway</span><span>Rs 136,000 · 28%</span></li>
+                        <li><span><span style="color: #D9622B">●</span> Delivery</span><span>Rs 73,200 · 15%</span></li>
+                        <li><span><span style="color: #C93D72">●</span> Online</span><span>Rs 73,000 · 15%</span></li>
+                      </ul>
+                    </div>
+                    <div class="donut">
+                      <svg viewBox="0 0 36 36" width="96" height="96" role="img" aria-label="Payment methods: cash 55%, Visa 20%, Master 15%, bank transfer 10%">
+                        <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#EEF0F2" stroke-width="5"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#5E9A1E" stroke-width="5" stroke-dasharray="55 45" stroke-dashoffset="25"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#2F7FD8" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-30"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#E5A21F" stroke-width="5" stroke-dasharray="15 85" stroke-dashoffset="-50"></circle>
+                        <circle class="sl-donut" cx="18" cy="18" r="15.9155" fill="none" stroke="#6B7280" stroke-width="5" stroke-dasharray="10 90" stroke-dashoffset="-65"></circle>
+                      </svg>
+                      <ul>
+                        <li style="margin-bottom: 2px"><b style="font-size: 13px; font-weight: 600">Payment Methods</b></li>
+                        <li><span><span style="color: #5E9A1E">●</span> Cash</span><span>Rs 267,400 · 55%</span></li>
+                        <li><span><span style="color: #2F7FD8">●</span> Visa</span><span>Rs 97,200 · 20%</span></li>
+                        <li><span><span style="color: #E5A21F">●</span> Master</span><span>Rs 72,900 · 15%</span></li>
+                        <li><span><span style="color: #6B7280">●</span> Bank Transfer</span><span>Rs 48,700 · 10%</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pane pane--pad sl-fade" {...show("admin.sales")}>
+                  <b style="font-size: 20px; font-weight: 600">Sales Summary Report</b>
+                  <div class="toolbar">
+                    <span>This Month ▾</span><span class="plain">Group by:</span>
+                    {["Outlet", "Payment Method", "Channel"].map((l, i) => <span class="sl-ease" {...s({ background: `admin.groups.${i}.bg`, color: `admin.groups.${i}.fg`, "border-color": `admin.groups.${i}.bd` })}>{l}</span>)}
+                    <span style="margin-left: auto">Export CSV</span>
+                    <span class="go ui-ring">Export PDF</span>
+                  </div>
+                  <div class="salestbl">
+                    <div><span {...t("admin.groupLabel")}>{g("admin.groupLabel")}</span><span>Bills</span><span>Gross Total</span><span>Discount Total</span><span>Service Charge</span><span>Net Total</span></div>
+                    {
+                      [0, 1, 2, 3].map((r) => (
+                        <div class="sl-ease" {...show(`admin.rows.${r}.show`)} {...s({ "font-weight": `admin.rows.${r}.w` })}>
+                          {[0, 1, 2, 3, 4, 5].map((col) => (
+                            <span class={col === 3 ? "neg" : undefined} {...t(`admin.rows.${r}.cells.${col}`)}>{g(`admin.rows.${r}.cells.${col}`)}</span>
+                          ))}
+                        </div>
+                      ))
+                    }
+                  </div>
+                  <div class="grid3">
+                    {
+                      [0, 1, 2].map((i) => (
+                        <div class="hbar">
+                          <div><span {...t(`admin.bars.${i}.label`)}>{g(`admin.bars.${i}.label`)}</span><b {...t(`admin.bars.${i}.val`)}>{g(`admin.bars.${i}.val`)}</b></div>
+                          <div class="track"><div class="sl-ease" {...s({ width: `admin.bars.${i}.w` })} /></div>
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+
+                <div class="roles sl-fade" {...show("admin.roles")}>
+                  <div class="roles__list">
+                    <b style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Roles</b>
+                    <span class="on"><b>Administrator</b><br /><small>All outlets</small></span>
+                    <span><b>Manager</b><br /><small>Colombo 03</small></span>
+                    <span><b>Cashier</b><br /><small>Colombo 03 · Kandy</small></span>
+                    <span><b>Steward</b><br /><small>Kandy</small></span>
+                  </div>
+                  <div class="roles__edit">
+                    <div><b style="font-size: 15px; font-weight: 600">Role editor · Administrator</b><span style="font-size: 11px; color: #0F6E56" {...t("admin.permCount")}>{g("admin.permCount")}</span></div>
+                    {
+                      PERMS.map((p, i) => (
+                        <div>
+                          <span>{p[0]}<br /><small>{p[1]}</small></span>
+                          <span class="switch sl-ease" {...s({ background: `admin.perms.${i}.track` })}><i class="sl-ease" {...s({ transform: `admin.perms.${i}.knob` })} /></span>
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mini-cards">
+        <div class="sl-rv"><b>Products &amp; categories</b><span>Organise menus and set availability outlet by outlet.</span></div>
+        <div class="sl-rv"><b>Sales summaries &amp; exports</b><span>Group by outlet, payment method or channel; export CSV or PDF.</span></div>
+        <div class="sl-rv"><b>User roles &amp; outlet settings</b><span>Decide who can discount, void or close a shift, per role and per outlet.</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section wrap">
-    <div class="faq">
-      <div class="eyebrow">A few useful answers</div>
-      <h2>Before we show you around.</h2>
-      {
-        faqs.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))
-      }
+  <!-- 04 OPERATIONS SUITE -->
+  <section id="operations" class="section" data-demo="ops">
+    <div class="wrap">
+      <div class="sec-head sec-head--split sl-rv" style="margin-bottom: 36px">
+        <div style="max-width: 720px">
+          <span class="eyebrow" style="display: inline-flex; align-items: center; gap: 12px">04 · Operations suite <span class="ops-badge">INCLUDED</span></span>
+          <h2 class="h2" style="font-size: clamp(34px, 4vw, 56px)">Inventory, recipe costing and Sri Lanka payroll. Built in.</h2>
+          <p class="copy">Not just a billing screen. Stock, purchases, food cost and staff pay run in the same system as your POS, so every sale, bill and shift adds up in one place.</p>
+        </div>
+        <div class="tablist" role="tablist" aria-label="Operations modules">
+          {
+            OPS_TABS.map((label, i) => (
+              <button type="button" role="tab" id={`ops-tab-${i}`} aria-controls="ops-panel" data-pick={`opsTab:${i}`} class="sl-ease" {...a({ "aria-selected": `ops.tabs.${i}.sel` })} {...s({ background: `ops.tabs.${i}.bg`, color: `ops.tabs.${i}.fg` })}>
+                {label}
+                <span class="bar sl-ease" {...s({ width: `ops.tabs.${i}.prog` })} />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="device device--lg sl-rv">
+        <div class="screen" id="ops-panel" role="tabpanel" aria-label="Operations suite preview">
+          <div class="scroll-x">
+            <div class="console console--ops">
+              <div class="side" aria-hidden="true">
+                <div class="logo"><i>S</i><b>Sentio POS</b></div>
+                <span>Dashboard</span>
+                <span>Product Management</span>
+                <span class="sl-ease" {...s({ background: "ops.side.inv" })}>Inventory &amp; Expenses</span>
+                <span class="sl-ease" {...s({ background: "ops.side.rec" })}>Recipes</span>
+                <span class="sl-ease" {...s({ background: "ops.side.pay" })}>Payroll</span>
+                <span>Employee Requests</span>
+                <span>Reports</span>
+                <span>Settings</span>
+              </div>
+              <div class="main">
+                <div class="main__bar"><b {...t("ops.title")}>{g("ops.title")}</b><span style="font-size: 12px; color: #4B5563">N. Silva · Manager</span></div>
+
+                <div class="pane sl-fade" {...show("ops.inv")}>
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end">
+                    <span><b style="font-size: 20px">Purchases, stock and operating expenses</b><br /><span style="font-size: 12px; color: #4B5563">Bills enter a verification queue before affecting stock or accounts.</span></span>
+                    <span class="toolbar"><span>+ Manual entry</span><span class="go ui-ring">Scan / upload bill</span></span>
+                  </div>
+                  <div class="grid4">
+                    <div class="ui-card"><small>Stock value</small><b class="v sl-ease" {...t("ops.stock")}>{g("ops.stock")}</b><em class="up">+3.4% this month</em></div>
+                    <div class="ui-card"><small>Bills to verify</small><b class="v" {...t("ops.verify")}>{g("ops.verify")}</b><em class="up">4 low-confidence</em></div>
+                    <div class="ui-card"><small>Awaiting approval</small><b class="v">7</b><em class="up">Rs 116,450</em></div>
+                    <div class="ui-card"><small>Expenses · Sep</small><b class="v">Rs 284,600</b><em class="up">Across 3 outlets</em></div>
+                  </div>
+                  <div style="display: flex; gap: 12px">
+                    <div class="ocr">
+                      <div style="font-size: 11px; color: #4B5563; margin-bottom: 8px">Bill OCR · scanning</div>
+                      <div class="receipt"><div class="beam"></div><b>CARGILLS FOOD CITY</b>{"\n"}18/09/2026 · INV 44812{"\n"}Mozzarella 2kg ......... 7,600{"\n"}Olive oil 5L ........... 9,450{"\n"}Penne pasta 5kg ....... 3,900{"\n"}Cleaning supplies ...... 5,400{"\n"}…8 more lines{"\n"}<b>TOTAL ........... 34,800</b></div>
+                    </div>
+                    <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px">
+                      <div class="ocr-fields">
+                        {
+                          [0, 1, 2, 3, 4].map((i) => (
+                            <div class="sl-ease" {...s({ background: `ops.fields.${i}.bg`, "border-color": `ops.fields.${i}.bd` })}>
+                              <small>{g(`ops.fields.${i}.label`)}</small>
+                              <b {...t(`ops.fields.${i}.val`)}>{g(`ops.fields.${i}.val`)}</b>
+                            </div>
+                          ))
+                        }
+                      </div>
+                      <div class="ui-table">
+                        <div class="ui-row ui-row--head cols5"><span>Date · Supplier</span><span>Description</span><span>Amount</span><span>Source</span><span>Status</span></div>
+                        <div class="ui-row cols5 sl-in" {...show("ops.newRow")}><span>18 Sep · Cargills</span><span>Dry goods &amp; cleaning</span><span>Rs 34,800</span><span>Bill OCR</span><b class="sl-ease" {...t("ops.status")} {...s({ color: "ops.stFg" })}>{g("ops.status")}</b></div>
+                        <div class="ui-row cols5"><span>18 Sep · Lanka IOC</span><span>Vehicle fuel</span><span>Rs 18,500</span><span>Manual</span><span style="color: #8A5A00">Pending</span></div>
+                        <div class="ui-row cols5"><span>17 Sep · Keells</span><span>Kitchen consumables</span><span>Rs 27,650</span><span>Bill OCR</span><span style="color: #0F6E56">Approved</span></div>
+                        <div class="ui-row cols5"><span>16 Sep · Dialog</span><span>Internet and phone</span><span>Rs 12,900</span><span>Simple expense</span><span style="color: #0F6E56">Paid</span></div>
+                        <div class="ui-row cols5"><span>15 Sep · Fresh Farms</span><span>Vegetables and fruit</span><span>Rs 42,600</span><span>Bill OCR</span><span style="color: #0F6E56">Approved</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pane sl-fade" {...show("ops.rec")}>
+                  <span><b style="font-size: 20px">Beef Lasagne</b><br /><span style="font-size: 12px; color: #4B5563">Recipe cost recalculates when approved inventory prices change.</span></span>
+                  <div class="grid4">
+                    <div class="field-box"><small>Category</small><div>Pasta</div></div>
+                    <div class="field-box"><small>Yield</small><div>8 portions</div></div>
+                    <div class="field-box"><small>Prep loss</small><div>3%</div></div>
+                    <div class="field-box"><small>Selling price / portion</small><div class="hl sl-ease" {...t("ops.price")}>{g("ops.price")}</div></div>
+                  </div>
+                  <div style="display: flex; gap: 12px">
+                    <div class="ui-table" style="flex: 1 1 auto">
+                      <div style="display: flex; justify-content: space-between; padding: 12px 14px"><b style="font-size: 14px">Ingredients</b><span style="color: #0F6E56">+ Add ingredient</span></div>
+                      <div class="ui-row ui-row--head cols-rec"><span>Ingredient</span><span>Qty</span><span>Unit</span><span>Latest cost</span><span>Recipe cost</span></div>
+                      {REC_ROWS.map((r) => <div class="ui-row cols-rec"><span>{r[0]}</span><span>{r[1]}</span><span>{r[2]}</span><span>{r[3]}</span><b>{r[4]}</b></div>)}
+                    </div>
+                    <div class="costbox">
+                      <b style="font-size: 15px">Live cost summary</b>
+                      <span><span>Ingredient cost</span><span>Rs 9,995</span></span>
+                      <span><span>Prep loss (3%)</span><span>Rs 300</span></span>
+                      <span><span>Batch cost</span><span>Rs 10,295</span></span>
+                      <span><span>Cost / portion</span><span>Rs 1,287</span></span>
+                      <span><span>Selling price</span><span class="sl-ease" {...t("ops.price")}>{g("ops.price")}</span></span>
+                      <span style="font-size: 15px"><b>Food cost</b><b class="sl-ease" {...t("ops.pct")} {...s({ color: "ops.fg" })}>{g("ops.pct")}</b></span>
+                      <div class="progress" style="height: 8px; border-radius: 4px; background: #EEF0F2; margin: 0"><div class="sl-ease" {...s({ width: "ops.w", background: "ops.fg" })} /></div>
+                      <span class="sl-ease" {...t("ops.msg")} {...s({ color: "ops.fg" }, "font-size: 12px")}>{g("ops.msg")}</span>
+                      <span class="save">Save Recipe</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pane sl-fade" {...show("ops.pay")}>
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end">
+                    <span><b style="font-size: 20px">August 2026 payroll summary</b><br /><span style="font-size: 12px; color: #4B5563">Sri Lanka monthly payroll · EPF, ETF and APIT calculated per employee</span></span>
+                    <span class="toolbar"><span style="border-radius: 999px; border-color: transparent; background: #E8F0FC; color: #2B5CB8">Manual attendance</span><span>Import Attendance</span></span>
+                  </div>
+                  <div class="grid4">
+                    <div class="ui-card"><small>Gross salary</small><b class="v sl-ease" {...t("ops.gross")}>{g("ops.gross")}</b></div>
+                    <div class="ui-card"><small>EPF employee 8%</small><b class="v sl-ease" {...t("ops.e8")}>{g("ops.e8")}</b></div>
+                    <div class="ui-card"><small>EPF employer 12%</small><b class="v sl-ease" {...t("ops.e12")}>{g("ops.e12")}</b></div>
+                    <div class="ui-card"><small>ETF employer 3%</small><b class="v sl-ease" {...t("ops.e3")}>{g("ops.e3")}</b></div>
+                  </div>
+                  <div class="ui-table">
+                    <div class="ui-row ui-row--head cols-pay"><span>Employee</span><span>W.Days</span><span>Gross</span><span>EPF 8%</span><span>EPF 12%</span><span>ETF 3%</span><span>APIT · advance · loan</span><span>Net salary</span></div>
+                    <div class="payrows">
+                      {
+                        V.ops.emp.map((e, i) => (
+                          <div class="ui-row cols-pay sl-ease" {...s({ opacity: `ops.emp.${i}.op`, transform: `ops.emp.${i}.tf` })}>
+                            <span>{e.n}</span><span>{e.d}</span><span>{e.g}</span><span>{e.a}</span><span>{e.b}</span><span>{e.c}</span><span>{e.x}</span><b class="net">{e.net}</b>
+                          </div>
+                        ))
+                      }
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px">
+                    <b {...t("ops.label")}>{g("ops.label")}</b>
+                    <span class="toolbar"><span>Save Draft</span><span {...c({ "ui-ring": "ops.btnRing" }, "go sl-ease")} {...t("ops.btn")} {...s({ opacity: "ops.btnOp" })}>{g("ops.btn")}</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ops-chips sl-rv">{opsChips.map((x) => <span>{x}</span>)}</div>
     </div>
   </section>
 
-  <DemoCta />
+  <!-- BUILT FOR SRI LANKA -->
+  <section id="sri-lanka" class="section">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px; max-width: 820px">
+        <span class="eyebrow">// Local by design</span>
+        <h2 class="h2" style="font-size: clamp(34px, 4vw, 56px)">Local details, built in.</h2>
+        <p class="copy">Designed and engineered in Sri Lanka by SentioLogic for restaurants, cafés, bakeries, takeaways and multi-outlet chains. Local billing, payment methods and payroll rules are part of the product, not add-ons.</p>
+      </div>
+      <div class="local">
+        {
+          local.map(([k, h, p]) => (
+            <article class="card sl-card sl-rv">
+              <span class="mono">{k}</span>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKING DAY -->
+  <section class="section" data-demo="day" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px">
+        <span class="eyebrow">// A working day</span>
+        <h2 class="h2" id="day-title" style="font-size: clamp(34px, 4vw, 56px)">From opening prep to day-end close.</h2>
+      </div>
+      <div class="dayline sl-rv" aria-hidden="true"><div class="sl-ease" {...s({ width: "day.prog" })} /></div>
+      <div class="days">
+        {
+          STAGES.map(([title, desc], i) => (
+            <button type="button" data-pick={`stage:${i}`} class="sl-ease" {...a({ "aria-pressed": `day.stages.${i}.sel` })} {...s({ "border-color": `day.stages.${i}.bd`, background: `day.stages.${i}.bg`, "box-shadow": `day.stages.${i}.glow` })}>
+              <span class="mono" {...s({ color: `day.stages.${i}.numFg` })}>STAGE 0{i + 1}</span>
+              <span class="t">{title}</span>
+              <span class="d">{desc}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTIO MANAGER -->
+  <section id="manager" class="mgr" style="padding: 110px 0 20px">
+    <div class="wrap">
+      <div class="panel sl-rv">
+        <div class="bg-layer sl-dots" style="opacity: .4" aria-hidden="true"></div>
+        <div class="mgr__copy">
+          <div class="soon-row" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span class="eyebrow">// Sentio Manager</span><span class="badge badge--soon"><span class="dot sl-pulse"></span>Coming soon</span></div>
+          <h2 class="h2-sm">Run every outlet from your phone.</h2>
+          <p>Sentio Manager is the mobile companion to Sentio POS. Managers approve expenses, leave and salary advances, check day-end reports, track supplier cheques and see sales and stock, with access set by their role.</p>
+          <a class="btn btn--primary" href={ROUTES.manager}>Explore Sentio Manager</a>
+        </div>
+        <div class="mgr__list" aria-label="Sample Sentio Manager work queue">
+          <div><span><b>Expenses</b><br /><small>4 bills and expenses to review</small></span><span aria-hidden="true">›</span></div>
+          <div class="alt"><span><b>People Requests</b><br /><small>3 leave and advance requests</small></span><span aria-hidden="true">›</span></div>
+          <div><span><b>Day End</b><br /><small>3 reports awaiting checks</small></span><span aria-hidden="true">›</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATIONS -->
+  <section id="integrations" class="section">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px; max-width: 760px">
+        <span class="eyebrow">// Integrations</span>
+        <h2 class="h2" style="font-size: clamp(34px, 4vw, 56px)">Connected to the tools you already use.</h2>
+        <p class="copy">Every integration is optional, switched on by the merchant, and can be disconnected at any time. We never sell the data that passes through it.</p>
+      </div>
+      <div class="integrations">
+        {
+          integrations.map((x) => (
+            <article class:list={["card sl-card sl-rv integration", { "integration--hot": x.hot }]}>
+              <div class="top">
+                <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" aria-hidden="true" set:html={x.icon} /></span>
+                <span class:list={["status", { "status--live": x.live }]}>{x.status}</span>
+              </div>
+              <h3>{x.name}</h3>
+              <p>{x.copy}</p>
+              <ul>
+                {x.points.map((p) => (
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" aria-hidden="true" set:html={tick} /><span>{p}</span></li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div class="sec-head sl-rv" style="margin-bottom: 32px">
+        <span class="eyebrow">// FAQ</span>
+        <h2 class="h2" id="faq-title" style="font-size: clamp(32px, 3.6vw, 48px)">Questions, answered.</h2>
+      </div>
+      <div class="faq__list">
+        {
+          FAQS.map((f) => (
+            <details>
+              <summary>
+                {f.q}
+                <span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg></span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand ring="bl">
+    <h2>See Sentio POS on <span class="accent">your</span> floor.</h2>
+    <p>Tell us your business type, number of outlets, dine-in or takeaway needs and what you’d like to see. Pricing, setup and configuration are tailored to you.</p>
+    <a class="btn btn--primary btn--lg" href={ROUTES.demo}>Request a Demo</a>
+  </CtaBand>
 </PosLayout>
+
+<script>
+  import { apply, run } from "../../lib/bind";
+  import { frame, initialState, STATIC_TICKS } from "../../lib/pos-demo";
+
+  const state = initialState();
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const key = root.dataset.demo as keyof typeof STATIC_TICKS;
+    const render = (tick: number) => apply(root, frame(tick, state));
+    const demo = run(root, 1300, render, STATIC_TICKS[key]);
+
+    // Tabs and working-day stages: a click pins the choice (auto-advance stops for that control)
+    root.addEventListener("click", (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>("[data-pick]");
+      if (!btn) return;
+      const [k, v] = btn.dataset.pick!.split(":");
+      (state as any)[k] = Number(v);
+      render(demo.tick);
+    });
+
+    // Arrow keys move between tabs (WAI-ARIA tabs pattern)
+    root.querySelectorAll<HTMLElement>('[role="tablist"]').forEach((list) => {
+      list.addEventListener("keydown", (e) => {
+        const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+        const i = tabs.indexOf(document.activeElement as HTMLElement);
+        if (i < 0) return;
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+  });
+</script>

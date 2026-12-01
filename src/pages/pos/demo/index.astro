@@ -1,0 +1,34 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import EnquiryForm from "../../../components/EnquiryForm.astro";
+import { webPage, breadcrumbs, POS_SOFTWARE_ID } from "../../../data/schema";
+import { ROUTES } from "../../../data/site";
+
+const path = ROUTES.demo;
+const title = "Request a Sentio POS Demo | Restaurant POS System";
+const description =
+  "Request a demo of Sentio POS. See billing, KOT, inventory, recipe costing and payroll in action, and get pricing for your restaurant or chain.";
+const jsonLd = [
+  webPage(path, title, description, "ContactPage", { about: { "@id": POS_SOFTWARE_ID } }),
+  breadcrumbs(path, [
+    { name: "Sentio POS", path: "/pos/" },
+    { name: "Request a demo", path },
+  ]),
+];
+---
+
+<SiteLayout
+  minimal
+  title={title}
+  description={description}
+  ogTitle="Request a Sentio POS demo"
+  ogDescription="See billing, KOT, inventory, recipe costing and payroll in action, and get pricing for your outlets."
+  image="/assets/og-image-pos.png"
+  jsonLd={jsonLd}
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="preconnect" href="https://www.gstatic.com" />
+  </Fragment>
+  <EnquiryForm topic="Sentio POS demo" />
+</SiteLayout>

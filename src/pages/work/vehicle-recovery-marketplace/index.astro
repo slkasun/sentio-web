@@ -1,0 +1,358 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import CtaBand from "../../../components/ui/CtaBand.astro";
+import { breadcrumbs, article } from "../../../data/schema";
+import { ROUTES } from "../../../data/site";
+import { binder } from "../../../lib/bind";
+import { staticFrame, FLOW, CUST_ROWS, BIDS, PART_STEPS, BRANDS } from "../../../lib/work-demo";
+import "../../../styles/manager.css";
+import "../../../styles/work.css";
+
+const V = staticFrame();
+const { g, t, s, c, show } = binder(V);
+const money = (n: number) => "$" + n.toFixed(2);
+const tick = (color: string) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>`;
+const pin = (fill: string) => `<svg width="26" height="33" viewBox="0 0 24 30"><path d="M12 29s9-9.2 9-16.2A9 9 0 0 0 3 12.8C3 19.8 12 29 12 29z" fill="${fill}"></path><circle cx="12" cy="12.5" r="3.6" fill="#FFFFFF"></circle></svg>`;
+const camera = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A8599" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>';
+
+const facts = [
+  ["CLIENT", "Confidential, under NDA"],
+  ["SECTOR", "Vehicle recovery & transport"],
+  ["OUR ROLE", "Product design & engineering"],
+  ["SCOPE", "3 portals · 2 brands · 1 codebase"],
+];
+const caps = [
+  ["Book now or schedule", "Immediate jobs or a chosen time, with resume and active-booking states."],
+  ["Mobile verification", "One-time code sign-in, no passwords for customers."],
+  ["Vehicle & condition capture", "Plate lookup, whether it starts and rolls, and special cases like accidents."],
+  ["Map pins & coverage", "Drop a pin, use current location, add access notes, check service area."],
+  ["Card hold, then charge", "Pre-authorise on booking, charge on approval, release or refund on decline."],
+  ["Assign or auction", "Send a job straight to an operator, or open a capped, timed bidding window."],
+  ["Partner onboarding & compliance", "Document upload, approval review, and expiry reminders before renewals lapse."],
+  ["Margin & payout rules", "Configurable pricing, payouts released after photo proof is approved."],
+  ["Changes & cancellations", "Reschedule, cancel and refund flows for customers, with clear policies."],
+];
+
+const title = "Vehicle Recovery Marketplace Case Study | sentioLogic";
+const description =
+  "How sentioLogic designed a white-label vehicle recovery marketplace: customer booking, operator bidding and partner photo proof, for two brands on one platform.";
+const jsonLd = [
+  article(ROUTES.work, "White-label vehicle recovery marketplace", description, "/assets/og-image-work.png", ["Vehicle recovery", "Towing marketplace", "White-label mobile apps"]),
+  breadcrumbs(ROUTES.work, [{ name: "Vehicle recovery marketplace", path: ROUTES.work }]),
+];
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  ogTitle="Case study: White-label vehicle recovery marketplace"
+  ogDescription="One platform, two brands: customer booking, operator bidding and partner photo proof."
+  image="/assets/og-image-work.png"
+  type="article"
+  current={ROUTES.work}
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="cs-hero sl-grid rule-b">
+    <div class="wrap cs-hero__inner">
+      <a class="back-link" href="/">← Back to sentioLogic</a>
+      <div class="badge-row">
+        <span class="badge">Case study</span>
+        <span class="badge badge--soon"><span class="dot sl-pulse"></span>Design complete · Build in progress</span>
+      </div>
+      <h1>One platform. Two brands.<br /><span class="accent">Every tow, booked to delivered.</span></h1>
+      <p class="lede">A white-label marketplace for vehicle towing and transport. Customers book and pay online, an operations team approves and prices each job, and independent tow operators bid for the work and prove it’s done.</p>
+      <div class="chips">
+        {["Customer booking web app", "Operations admin portal", "Partner operator portal", "Desktop + mobile", "White-label, two brands"].map((x) => <span class="chip">{x}</span>)}
+      </div>
+      <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <!-- LIFECYCLE -->
+  <section class="section" data-demo="flow">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 44px; max-width: 760px">
+        <span class="eyebrow">// How a job moves</span>
+        <h2 class="h2">Three portals hand one job along.</h2>
+        <p class="copy">Each step belongs to one party, and every update notifies the others. Payment is held when the customer books and released only when the job is proven done.</p>
+      </div>
+      <div class="legend sl-rv">
+        <span><i style="background: #7CF2D2"></i>Customer</span>
+        <span><i style="background: #6FB8FF"></i>Operations team</span>
+        <span><i style="background: #FFC870"></i>Partner operator</span>
+      </div>
+      <ol class="flow sl-rv">
+        {
+          FLOW.map((f, i) => (
+            <li class="sl-ease" {...s({ "border-color": `flow.${i}.bd`, background: `flow.${i}.bg`, "box-shadow": `flow.${i}.glow` })}>
+              <span class="top"><span style={`color: ${f[3]}`}>0{i + 1}</span><i class="sl-ease" {...s({ background: `flow.${i}.dot`, "box-shadow": `flow.${i}.dotGlow` })} /></span>
+              <b>{f[0]}</b>
+              <span class="d">{f[1]}</span>
+              <span class="who" style={`color: ${f[3]}`}>{f[2]}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 01 CUSTOMER -->
+  <section class="section" data-demo="cust">
+    <div class="wrap split">
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">01 · Customer booking</span>
+        <h2 class="h2-sm">Seven steps from “my car won’t start” to a booked tow.</h2>
+        <p class="copy">Designed for a stressed driver standing at the roadside, one thumb on the phone. One question per screen, a sticky action button, and the price before any commitment.</p>
+        <ul class="checks checks--col">
+          {["Mobile number verified with a one-time code", "Pickup and drop-off pinned on a map, or current location", "Card held at booking, charged only after approval"].map((x) => <li><Fragment set:html={tick("var(--accent)")} />{x}</li>)}
+        </ul>
+      </div>
+      <div class="phone-wrap sl-rv">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone" role="img" aria-label="Customer booking flow: seven steps from choosing a time to a card hold and an approved booking">
+          <div class="phone__screen cs-screen" aria-hidden="true">
+            <div style="background: #1B2436; color: #FFFFFF; padding: 14px 22px 22px; border-radius: 0 0 22px 22px">
+              <div class="cs-status"><span>9:41</span><span class="notch"></span><span>●●●</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 12px; color: #9FB0CC"><span style="font-size: 18px; color: #FFFFFF">‹</span><span {...t("cust.stepLabel")}>{g("cust.stepLabel")}</span></div>
+              <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 10px">
+                {[0, 1, 2, 3, 4, 5, 6].map((i) => <span class="sl-ease" {...s({ background: `cust.bar.${i}.bg` }, "height: 4px; border-radius: 2px")} />)}
+              </div>
+              <div style="font-size: 22px; font-weight: 700; margin-top: 14px; line-height: 1.2" {...t("cust.title")}>{g("cust.title")}</div>
+            </div>
+            <div class="cs-body" style="padding: 14px 16px; gap: 12px">
+              <div class="cs-map">
+                <div class="road" style="left: 0; right: 0; top: 46%; height: 16px"></div>
+                <div class="road" style="top: 0; bottom: 0; left: 26%; width: 14px"></div>
+                <div class="road" style="top: 0; bottom: 0; left: 70%; width: 14px"></div>
+                <div class="road" style="left: 0; right: 0; top: 16%; height: 10px"></div>
+                <div style="position: absolute; right: 4%; bottom: 6%; width: 22%; height: 30%; border-radius: 8px; background: #D3E8D8"></div>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M 29 50 L 29 21 L 73 21 L 73 74" fill="none" stroke="#4C6FFF" stroke-width="1.2" stroke-dasharray="3 2" {...s({ opacity: "cust.routeOp" }, "transition: opacity .5s ease")}></path></svg>
+                <div class="cs-pin" {...s({ transform: "cust.pinA", opacity: "cust.pinAOp" }, "left: 29%; top: 50%")} set:html={pin("#1B2436")} />
+                <div class="cs-pin" {...s({ transform: "cust.pinB", opacity: "cust.pinBOp" }, "left: 73%; top: 74%")} set:html={pin("#4C6FFF")} />
+                <div class="sl-ease" {...s({ opacity: "cust.calloutOp" }, "position: absolute; left: 10px; top: 10px; padding: 7px 10px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 4px 14px rgba(20,26,38,.12); font-size: 11px")}>
+                  <div style="font-size: 9px; color: #5B6475; letter-spacing: .08em; font-weight: 600" {...t("cust.calloutK")}>{g("cust.calloutK")}</div>
+                  <b {...t("cust.calloutV")}>{g("cust.calloutV")}</b>
+                </div>
+              </div>
+              <div class="cs-card" style="padding: 6px 14px; flex: none">
+                {
+                  CUST_ROWS.map((r, i) => (
+                    <div class="sl-ease" {...s({ opacity: `cust.rows.${i}.op`, transform: `cust.rows.${i}.tf` }, "display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #EEF0F3; font-size: 12px")}>
+                      <span style="color: #5B6475">{r[0]}</span><b style="text-align: right">{r[1]}</b>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="cs-foot">
+              <div class="cs-btn sl-ease" {...t("cust.btn")} {...s({ background: "cust.btnBg" }, "font-size: 15px")}>{g("cust.btn")}</div>
+              <div class="home-bar"></div>
+            </div>
+            <div class="p-done sl-fade cs-done" {...show("cust.done")}>
+              <span class="tick" style="background: #1E9E6A"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6"><path class="sl-check" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+              <b style="font-size: 22px" {...t("cust.doneTitle")}>{g("cust.doneTitle")}</b>
+              <span style="font-size: 14px; color: #5B6475; line-height: 1.5" {...t("cust.doneSub")}>{g("cust.doneSub")}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 OPERATIONS -->
+  <section class="section" data-demo="bid">
+    <div class="wrap split split--rev">
+      <div class="phone-wrap phone-wrap--blue sl-rv">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone" role="img" aria-label="Operations bidding screen: operators bid against a timer, the lowest bid is suggested and awarded">
+          <div class="phone__screen cs-screen" aria-hidden="true">
+            <div class="cs-top">
+              <div class="cs-status"><span>9:41</span><span class="notch"></span><span>●●●</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px">
+                <span><b style="font-size: 19px">‹ Bids · JOB-0000</b><br /><span class="sl-ease" {...t("bid.status")} {...s({ color: "bid.clockFg" }, "font-size: 12px; font-weight: 600")}>{g("bid.status")}</span></span>
+                <span style="width: 34px; height: 34px; border-radius: 50%; background: #1B2436; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">OP</span>
+              </div>
+            </div>
+            <div class="cs-body">
+              <div class="cs-card" style="font-size: 12px; display: flex; flex-direction: column; gap: 6px">
+                <b style="font-size: 14px">Job summary</b>
+                <span style="display: flex; justify-content: space-between"><span style="color: #5B6475">Customer paid</span><b>$200.00</b></span>
+                <span style="display: flex; justify-content: space-between"><span style="color: #5B6475">Max bid</span><b>$165.00</b></span>
+                <span style="display: flex; justify-content: space-between"><span style="color: #5B6475">Suburb A → Suburb B</span><b>14 km</b></span>
+              </div>
+              <div style="padding: 9px 12px; border-radius: 10px; background: #FFF4D6; color: #5A4300; font-size: 11px; line-height: 1.45">The lowest bid is suggested. Ops can award any bidder, with a reason.</div>
+              {
+                BIDS.map((r, i) => (
+                  <div class="bidrow sl-ease" {...s({ "border-color": `bid.rows.${i}.bd`, background: `bid.rows.${i}.bg`, opacity: `bid.rows.${i}.op`, transform: `bid.rows.${i}.tf` })}>
+                    <span class="radio sl-ease" {...s({ "border-color": `bid.rows.${i}.radio`, background: `bid.rows.${i}.radioFill` })} />
+                    <span style="flex: 1; min-width: 0; font-size: 12px"><b style="font-size: 13px">{r[0]}</b><br /><span style="color: #5B6475">★ {r[3]} · ETA {r[2]}</span><br /><span style="color: #11714A; font-weight: 600">Margin {money(200 - r[1])} · {Math.round((200 - r[1]) / 2)}%</span></span>
+                    <span style="text-align: right"><b style="font-size: 16px">{money(r[1])}</b><br /><span class="sl-ease" {...s({ opacity: `bid.rows.${i}.lowOp` }, "font-size: 10px; font-weight: 700; color: #8A5A00")}>LOWEST</span></span>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="cs-foot">
+              <div {...c({ "ring-blue": "bid.btnRing" }, "cs-btn sl-ease")} {...t("bid.btn")} {...s({ background: "bid.btnBg" })}>{g("bid.btn")}</div>
+              <div class="home-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">02 · Operations portal</span>
+        <h2 class="h2-sm">A timed bidding window, run from a phone.</h2>
+        <p class="copy">Dispatchers aren’t always at a desk. Ops lists a job with a maximum bid, approved operators bid against the clock, and the award takes one tap, with the margin shown on every card.</p>
+        <ul class="checks checks--col">
+          {["Capped, timed bidding, or assign directly", "Lowest bid suggested; overrides need a reason", "Partner approvals, payouts and margin rules"].map((x) => <li><Fragment set:html={tick("#6FB8FF")} />{x}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PARTNER -->
+  <section class="section" data-demo="part">
+    <div class="wrap split">
+      <div class="split__copy sl-rv">
+        <span class="eyebrow">03 · Partner portal</span>
+        <h2 class="h2-sm">Operators prove every job with photos, then get paid.</h2>
+        <p class="copy">Built for the tow-truck cab. Big buttons, one next step at a time, and the customer’s address shown only once the job is awarded.</p>
+        <ul class="checks checks--col">
+          {["Onboarding with document upload and expiry alerts", "Live status the customer sees at every step", "Payout released after photo proof is approved"].map((x) => <li><Fragment set:html={tick("#FFC870")} />{x}</li>)}
+        </ul>
+      </div>
+      <div class="phone-wrap phone-wrap--amber sl-rv">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone" role="img" aria-label="Partner job screen: the operator moves through five steps and adds pickup and drop-off photos before payout">
+          <div class="phone__screen cs-screen" aria-hidden="true">
+            <div class="cs-top">
+              <div class="cs-status"><span>9:41</span><span class="notch"></span><span>●●●</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px">
+                <span><b style="font-size: 19px">‹ Job JOB-0000</b><br /><span style="font-size: 12px; color: #5B6475">Awarded to you · Fri 10:30 am</span></span>
+                <span style="width: 34px; height: 34px; border-radius: 50%; background: #1B2436; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">O1</span>
+              </div>
+            </div>
+            <div class="cs-body">
+              <div class="cs-card">
+                <div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 14px" {...t("part.stepTitle")}>{g("part.stepTitle")}</b><span style="padding: 3px 9px; border-radius: 999px; background: #DDF5E8; color: #11714A; font-size: 10px; font-weight: 700">Awarded to you</span></div>
+                <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px">
+                  {PART_STEPS.map((l, i) => <span><span class="sl-ease" {...s({ background: `part.steps.${i}.bar` }, "display: block; height: 4px; border-radius: 2px")} /><span style="display: block; margin-top: 6px; font-size: 9px; color: #5B6475; text-align: center">{l}</span></span>)}
+                </div>
+              </div>
+              <div class="cs-card" style="font-size: 12px; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; justify-content: space-between"><b style="font-size: 14px">Addresses</b><span style="padding: 3px 9px; border-radius: 999px; background: #DDF5E8; color: #11714A; font-size: 10px; font-weight: 700">Now visible</span></div>
+                <span style="display: flex; gap: 10px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #1E9E6A; margin-top: 4px; flex: none"></span><span><span style="font-size: 9px; color: #5B6475; font-weight: 600; letter-spacing: .08em">PICKUP</span><br /><b>Sample Street, Suburb A</b></span></span>
+                <span style="display: flex; gap: 10px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #141A26; margin-top: 4px; flex: none"></span><span><span style="font-size: 9px; color: #5B6475; font-weight: 600; letter-spacing: .08em">DROP-OFF</span><br /><b>Workshop, Suburb B</b></span></span>
+              </div>
+              <div class="cs-card" style="display: flex; flex-direction: column; gap: 9px">
+                <div style="display: flex; justify-content: space-between; font-size: 12px"><b style="font-size: 14px">Photo proof</b><span style="color: #8A5A00">Required to get paid</span></div>
+                {
+                  (["pick", "drop"] as const).map((kind) => (
+                    <>
+                      <div style="font-size: 12px; font-weight: 600">{kind === "pick" ? "Pickup photos" : "Drop-off photos"} <span style="color: #5B6475; font-weight: 400" {...t(`part.${kind}Count`)}>{g(`part.${kind}Count`)}</span></div>
+                      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                        {[0, 1].map((i) => (
+                          <div class="photo sl-ease" {...s({ "border-style": `part.${kind}.${i}.style`, "border-color": `part.${kind}.${i}.bd`, background: `part.${kind}.${i}.bg` })}>
+                            <span {...s({ opacity: `part.${kind}.${i}.camOp` })} set:html={camera} />
+                            <span class="add" {...s({ opacity: `part.${kind}.${i}.addOp` })}>+ Add photo</span>
+                            <span class="ok sl-ease" {...s({ opacity: `part.${kind}.${i}.camOp` })}>✓</span>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="cs-foot">
+              <div {...c({ "ring-blue": "part.btnRing" }, "cs-btn sl-ease")} {...t("part.btn")} {...s({ background: "part.btnBg" })}>{g("part.btn")}</div>
+              <div class="sl-ease" {...t("part.pay")} {...s({ color: "part.payFg" }, "margin-top: 8px; text-align: center; font-size: 11px")}>{g("part.pay")}</div>
+              <div class="home-bar" style="margin-top: 10px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHITE LABEL -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="align-items: center; text-align: center; gap: 16px; margin-bottom: 52px">
+        <span class="eyebrow">// White-label by design</span>
+        <h2 class="h2-sm" style="max-width: 760px">Same engine. A different brand on top.</h2>
+        <p class="copy" style="max-width: 640px">The client is launching two brands on one platform. Colours, logo, shapes, wording and contact details are configuration. Every flow, rule and portal is built once and shared by both.</p>
+      </div>
+      <div class="brands sl-rv">
+        {
+          BRANDS.map((w) => (
+            <div class="brand-phone">
+              <div class="frame" role="img" aria-label={`${w.name} pickup screen`} style={`border-color: ${w.edge}; box-shadow: 0 30px 90px -30px ${w.glow}`}>
+                <div class="scr" aria-hidden="true">
+                  <div style={`background: ${w.dark}; color: #FFFFFF; padding: 12px 18px 20px; border-radius: 0 0 20px 20px`}>
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600"><span>9:41</span><span style="width: 80px; height: 22px; border-radius: 12px; background: #0B1220; margin-top: -3px"></span><span>●●●</span></div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px">
+                      <span style="display: flex; align-items: center; gap: 8px"><span style={`width: 26px; height: 26px; border-radius: ${w.markR}; background: ${w.primary}; color: ${w.onPrimary}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px`}>{w.mark}</span><b style="font-size: 14px">{w.name}</b></span>
+                      <span style="font-size: 11px; color: rgba(255,255,255,.7)">Step 4 of 7</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 12px">
+                      {[0, 1, 2, 3, 4, 5, 6].map((i) => <span style={`height: 4px; border-radius: 2px; background: ${i < 4 ? w.primary : "rgba(255,255,255,.2)"}`} />)}
+                    </div>
+                    <div style="font-size: 20px; font-weight: 700; margin-top: 12px">Where’s the vehicle?</div>
+                  </div>
+                  <div style="padding: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; flex: 1 1 auto">
+                    <div style="position: relative; height: 130px; border-radius: 12px; background: #E6EAF0; overflow: hidden">
+                      <div style="position: absolute; left: 0; right: 0; top: 48%; height: 12px; background: #FFFFFF"></div>
+                      <div style="position: absolute; top: 0; bottom: 0; left: 30%; width: 10px; background: #FFFFFF"></div>
+                      <div style="position: absolute; top: 0; bottom: 0; left: 72%; width: 10px; background: #FFFFFF"></div>
+                      <div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -100%)" set:html={pin(w.primary)} />
+                    </div>
+                    <div style={`padding: 11px 12px; border-radius: ${w.fieldR}; border: 1px solid #D7DCE4; background: #FFFFFF`}>Sample Street, Suburb A</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                      <span style={`padding: 8px 12px; border-radius: ${w.chipR}; background: ${w.primary}; color: ${w.onPrimary}; font-weight: 700`}>Roadside</span>
+                      <span style={`padding: 8px 12px; border-radius: ${w.chipR}; border: 1px solid #D7DCE4; background: #FFFFFF`}>Driveway</span>
+                      <span style={`padding: 8px 12px; border-radius: ${w.chipR}; border: 1px solid #D7DCE4; background: #FFFFFF`}>Car park</span>
+                    </div>
+                  </div>
+                  <div style="padding: 12px 14px 18px; background: #FFFFFF; border-top: 1px solid #E4E7EC">
+                    <div style={`padding: 13px; border-radius: ${w.btnR}; background: ${w.primary}; color: ${w.onPrimary}; text-align: center; font-weight: 800; font-size: 14px`}>Confirm pickup</div>
+                    <div style="width: 100px; height: 4px; border-radius: 2px; background: #141A26; margin: 10px auto 0"></div>
+                  </div>
+                </div>
+              </div>
+              <span class="cap">{w.caption}</span>
+            </div>
+          ))
+        }
+      </div>
+      <p class="sl-rv" style="margin-top: 24px; text-align: center; font-size: 13px; color: var(--dim)">Brand names and colours are placeholders. The client’s brands are not shown.</p>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px">
+        <span class="eyebrow">// What we designed</span>
+        <h2 class="h2">Built for the messy real world of roadside jobs.</h2>
+      </div>
+      <div class="cs-caps">{caps.map(([b, d]) => <div class="sl-rv"><b>{b}</b><span>{d}</span></div>)}</div>
+    </div>
+  </section>
+
+  <CtaBand>
+    <h2 style="font-size: clamp(34px, 4.6vw, 62px)">Building a marketplace or a multi-brand platform?</h2>
+    <p>We design and build products where customers, operators and your team all work from one system.</p>
+    <a class="btn btn--primary btn--lg" href={ROUTES.contact}>Discuss Your Project</a>
+  </CtaBand>
+</SiteLayout>
+
+<script>
+  import { apply, run } from "../../../lib/bind";
+  import { frame, STATIC_TICKS } from "../../../lib/work-demo";
+
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const key = root.dataset.demo as keyof typeof STATIC_TICKS;
+    run(root, 1300, (tick) => apply(root, frame(tick)), STATIC_TICKS[key]);
+  });
+</script>

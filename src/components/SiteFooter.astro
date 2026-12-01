@@ -1,20 +1,44 @@
 ---
+/**
+ * Company footer. `minimal` keeps only the legal bar (contact page).
+ */
+import { COMPANY, ROUTES } from "../data/site";
+
+interface Props { minimal?: boolean }
+const { minimal = false } = Astro.props;
 const year = new Date().getFullYear();
+const links = [
+  { href: ROUTES.pos, label: "Sentio POS" },
+  { href: ROUTES.manager, label: "Sentio Manager" },
+  { href: ROUTES.work, label: "Work" },
+  { href: "/#services", label: "Services" },
+  { href: "/#industries", label: "Industries" },
+  { href: "/#about", label: "About Us" },
+  { href: ROUTES.contact, label: "Contact" },
+];
 ---
 
-<footer class="wrap footer">
-  <div class="footer-top">
-    <a href="/" aria-label="SentioLogic home"><img class="logo" src="/assets/logo-primary.svg" alt="sentioLogic" width="180" height="44" loading="lazy" /></a>
-    <div class="footer-links">
-      <a href="/pos/">Sentio POS</a>
-      <a href="/#services">Services</a>
-      <a href="/#industries">Industries</a>
-      <a href="/#about">About</a>
-      <a href="/contact/">Contact</a>
+<footer class="site-footer">
+  {
+    !minimal && (
+      <div class="wrap main">
+        <div class="tag">
+          <img src="/assets/logo-light.svg" alt="sentioLogic" width="178" height="44" loading="lazy" />
+          <span>{COMPANY.tagline}</span>
+        </div>
+        <nav aria-label="Footer">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+        <span class="mono" style="font-size: 12px">© {year} SentioLogic (Pvt) Ltd</span>
+      </div>
+    )
+  }
+  <div class:list={["legal-bar", { "legal-bar--solo": minimal }]}>
+    <div class="wrap">
+      <span>
+        {minimal && <>© {year} </>}{COMPANY.legalName} · Company Reg. No. {COMPANY.regNo} · <a href={ROUTES.privacy}>Privacy Policy</a> · <a href={ROUTES.terms}>Terms of Use</a>
+      </span>
+      <span>{COMPANY.incorporation}</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© {year} SentioLogic. Software, thoughtfully engineered.</span>
-    <span>Makers of <a href="/pos/">Sentio POS ↗</a></span>
   </div>
 </footer>

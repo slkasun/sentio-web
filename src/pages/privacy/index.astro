@@ -1,0 +1,35 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import LegalDocument from "../../components/LegalDocument.astro";
+import { compiledContent, frontmatter, getHeadings } from "../../content/legal/site-privacy.md";
+import { breadcrumbs, webPage } from "../../data/schema";
+import { markPlaceholders } from "../../lib/legal";
+
+const html = markPlaceholders("src/content/legal/site-privacy.md", await compiledContent(), frontmatter);
+
+const title = "Privacy Policy | sentioLogic";
+const jsonLd = [
+  webPage("/privacy/", title, frontmatter.description),
+  breadcrumbs("/privacy/", [{ name: "Privacy Policy", path: "/privacy/" }]),
+];
+---
+
+<SiteLayout
+  title={title}
+  description={frontmatter.description}
+  ogTitle="Privacy Policy | sentioLogic"
+  ogDescription="How sentioLogic handles personal data shared through this website."
+  image="/assets/og-image.png"
+  jsonLd={jsonLd}
+>
+  <LegalDocument
+    variant="site"
+    title={frontmatter.title}
+    summary={frontmatter.summary}
+    effective={frontmatter.effective}
+    updated={frontmatter.updated}
+    headings={getHeadings()}
+    html={html}
+    related={{ href: "/terms/", label: "Terms of Use" }}
+  />
+</SiteLayout>

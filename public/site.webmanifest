@@ -1,11 +1,13 @@
 {
-  "name": "SentioLogic",
-  "short_name": "SentioLogic",
+  "name": "sentioLogic",
+  "short_name": "sentioLogic",
   "icons": [
-    { "src": "/favicon/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/favicon/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "theme_color": "#132638",
-  "background_color": "#f5f7f4",
-  "display": "browser"
+  "theme_color": "#060B13",
+  "background_color": "#060B13",
+  "display": "browser",
+  "start_url": "/"
 }
