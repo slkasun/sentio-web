@@ -8,7 +8,7 @@ updated: "25 November 2026"
 
 ## Who we are
 
-This website is operated by SentioLogic (Private) Limited (“sentioLogic”, “we”, “us”), a company incorporated in Sri Lanka under the Companies Act No. 7 of 2007, Company Reg. No. PV 00381022, with its registered office at 83/1, Katuwawala, Borelasgamuwa, Sri Lanka. We are the controller of the personal data described in this policy.
+This website is operated by SentioLogic (Private) Limited (“sentioLogic”, “we”, “us”), a company incorporated in Sri Lanka under the Companies Act No. 7 of 2007, Company Reg. No. PV 00381022, with its registered office at 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka. We are the controller of the personal data described in this policy.
 
 ## What we collect
 
@@ -95,5 +95,5 @@ We may update this policy from time to time. The latest version will always be o
 
 ## Contact us
 
-SentioLogic (Private) Limited · 313, Main Road, Attidiya, Dehiwala, Sri Lanka  
+SentioLogic (Private) Limited · 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka  
 Email: [privacy@sentiologic.site](mailto:privacy@sentiologic.site)

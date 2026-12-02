@@ -8,7 +8,7 @@ updated: "25 November 2026"
 
 ## About us
 
-The website is operated by SentioLogic (Private) Limited, incorporated in Sri Lanka under the Companies Act No. 7 of 2007, Company Reg. No. PV 00381022, with its registered office at 83/1, Katuwawala, Borelasgamuwa, Sri Lanka.
+The website is operated by SentioLogic (Private) Limited, incorporated in Sri Lanka under the Companies Act No. 7 of 2007, Company Reg. No. PV 00381022, with its registered office at 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka.
 
 ## Using the website
 
@@ -66,4 +66,4 @@ We may update these terms from time to time. The latest version will always be o
 
 ## Contact us
 
-Questions about these terms: [contact@sentiologic.site](mailto:contact@sentiologic.site), or write to SentioLogic (Private) Limited, 313, Main Road, Attidiya, Dehiwala, Sri Lanka.
+Questions about these terms: [contact@sentiologic.site](mailto:contact@sentiologic.site), or write to SentioLogic (Private) Limited, 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka.

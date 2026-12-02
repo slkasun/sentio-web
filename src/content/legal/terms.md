@@ -151,7 +151,6 @@ If a provision is unenforceable, the remaining provisions continue to apply to t
 ## Contact
 
 Operator: SentioLogic (Private) Limited  
-Registered address: 83/1, Katuwawala, Borelasgamuwa, Sri Lanka  
-Business address: 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka  
+Registered and business address: 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka  
 Support and contractual notices: [support@sentiologic.site](mailto:support@sentiologic.site)  
 Privacy requests: [privacy@sentiologic.site](mailto:privacy@sentiologic.site)

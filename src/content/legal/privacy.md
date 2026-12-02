@@ -10,7 +10,7 @@ updated: "25 November 2026"
 
 Sentio POS is a restaurant point-of-sale and management service operated by SentioLogic (Private) Limited (“we”, “us”, or “our”). This Privacy Policy explains how we handle information through Sentio POS, its Web Admin Portal, and connected features, including Google Calendar Sync and the Uber Eats integration.
 
-Our registered address is 83/1, Katuwawala, Borelasgamuwa, Sri Lanka, and our business address is 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka. For privacy questions or requests, contact [privacy@sentiologic.site](mailto:privacy@sentiologic.site).
+Our registered and business address is 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka. For privacy questions or requests, contact [privacy@sentiologic.site](mailto:privacy@sentiologic.site).
 
 ## Our role and the merchant’s role
 
@@ -156,7 +156,6 @@ We may update this policy to reflect changes to the service or applicable requir
 ## Contact
 
 Operator: SentioLogic (Private) Limited  
-Registered address: 83/1, Katuwawala, Borelasgamuwa, Sri Lanka  
-Business address: 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka  
+Registered and business address: 313, Main Road, Attidiya, Dehiwala, Colombo 10350, Sri Lanka  
 Privacy: [privacy@sentiologic.site](mailto:privacy@sentiologic.site)  
 Support: [support@sentiologic.site](mailto:support@sentiologic.site)
