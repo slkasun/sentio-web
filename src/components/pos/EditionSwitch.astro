@@ -1,0 +1,15 @@
+---
+/** "For restaurants / For pharmacies" switch at the top of each Sentio POS edition's hero. */
+import { ROUTES } from "../../data/site";
+
+interface Props { active: "restaurants" | "pharmacies" }
+const { active } = Astro.props;
+const editions = [
+  { key: "restaurants", href: ROUTES.pos, label: "For restaurants" },
+  { key: "pharmacies", href: ROUTES.pharmacy, label: "For pharmacies" },
+] as const;
+---
+
+<nav class="edition-switch" aria-label="Sentio POS editions">
+  {editions.map((e) => <a href={e.href} aria-current={e.key === active ? "page" : undefined}>{e.label}</a>)}
+</nav>

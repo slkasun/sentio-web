@@ -1,0 +1,257 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import CtaBand from "../../../components/ui/CtaBand.astro";
+import Check from "../../../components/ui/Check.astro";
+import StatusBadge from "../../../components/ui/StatusBadge.astro";
+import CustomerCard from "../../../components/ui/CustomerCard.astro";
+import EditionSwitch from "../../../components/pos/EditionSwitch.astro";
+import { pharmacySoftware, PHARMACY_SOFTWARE_ID, breadcrumbs, webPage } from "../../../data/schema";
+import { ROUTES } from "../../../data/site";
+import { PHARMACY_CUSTOMERS } from "../../../data/customers";
+import { binder } from "../../../lib/bind";
+import { rs2 } from "../../../lib/format";
+import { staticFrame, COUNTER_ITEMS, PAY, FEATURES, EXPIRY_ROWS, WINDOWS, expiryColour } from "../../../lib/pharmacy-demo";
+import "../../../styles/pharmacy.css";
+
+const V = staticFrame();
+const { g, t, s, a, show } = binder(V);
+
+const barcode = '<path d="M3 5v14M6 5v14M10 5v14M13 5v14M17 5v14M21 5v14"></path>';
+const expiryChecks = [
+  "Batch number and expiry date captured on every delivery",
+  "Earliest expiry sold first, shown on every bill line",
+  "Alerts at 90, 60 and 30 days before expiry",
+  "Return short-dated or damaged stock to the supplier",
+];
+const core = [
+  ["01", "Web Admin Portal", "Sales, stock, purchases and suppliers for every outlet, with user roles and permissions.", "/pos/#admin"],
+  ["02", "Inventory and purchases", "Goods received notes, stocktakes, supplier bill scanning and low-stock alerts.", "/pos/#operations"],
+  ["03", "Payroll", "EPF, ETF and APIT, attendance, leave, salary advances and payslips.", "/pos/#operations"],
+  ["04", "Sentio Manager app", "Approvals, day-end checks, cheques, sales and stock on the owner’s phone.", ROUTES.manager],
+];
+
+const path = ROUTES.pharmacy;
+const title = "Pharmacy POS System in Sri Lanka | Sentio POS for Pharmacies";
+const description =
+  "Pharmacy POS with barcode billing, batch and expiry tracking, generic and brand search, prescriptions and supplier returns, plus back office, payroll and a manager app.";
+const jsonLd = [
+  pharmacySoftware,
+  webPage(path, title, description, "WebPage", { mainEntity: { "@id": PHARMACY_SOFTWARE_ID }, breadcrumb: { "@id": `https://sentiologic.site${path}#breadcrumb` } }),
+  breadcrumbs(path, [
+    { name: "Sentio POS", path: ROUTES.pos },
+    { name: "Sentio POS for Pharmacies", path },
+  ]),
+];
+---
+
+<SiteLayout
+  nav="pharmacy"
+  title={title}
+  description={description}
+  ogTitle="Sentio POS for Pharmacies | Every medicine, every batch"
+  ogDescription="Barcode billing, batch and expiry tracking, generic and brand search, prescriptions and supplier returns, on the same back office as Sentio POS."
+  image="/assets/og-image-pos.png"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section id="overview" class="ph-hero sl-grid">
+    <div class="ph-hero__ring sl-spin" aria-hidden="true"></div>
+    <div class="wrap ph-hero__inner">
+      <div class="ph-hero__copy">
+        <EditionSwitch active="pharmacies" />
+        <div class="ph-hero__badges">
+          <p class="badge">Pharmacy POS and management system</p>
+          <StatusBadge status="soon" size="md" />
+        </div>
+        <h1 class="ph-hero__title">Every medicine. Every batch.<br /><span class="glow">Nothing past its date.</span></h1>
+        <p class="lede">Sentio POS for Pharmacies is the retail edition of Sentio POS. Bill at the counter with a barcode scan, track every batch and expiry date, search by generic or brand name, record prescriptions and return stock to suppliers, with the same Web Admin Portal, payroll and Sentio Manager app.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={ROUTES.demo}>Request a Demo</a>
+          <a class="btn btn--ghost" href="#features">See the Features</a>
+        </div>
+      </div>
+
+      <!-- Live counter -->
+      <div class="counter-wrap" data-demo="counter">
+        <div class="counter-frame">
+          <div class="counter" role="img" aria-label="Sentio POS pharmacy counter: medicines are scanned by barcode, generic or brand name, each line shows its batch and expiry, a prescription is attached and the bill is paid by LankaQR">
+            <div class="scroll-x" aria-hidden="true">
+              <div class="counter__ui">
+                <div class="counter__bar">
+                  <span><b>Sentio POS</b> <span class="muted">· Counter 1 · Main Road</span></span>
+                  <span class="counter__pills"><span class="pill">Cashier: D. Silva</span><span class="pill sl-ease" {...t("counter.scanLabel")} {...s({ background: "counter.scanBg", color: "counter.scanFg" })}>{g("counter.scanLabel")}</span></span>
+                </div>
+                <div class="counter__body">
+                  <div class="counter__main">
+                    <div class="counter__search">
+                      <div class="counter__field">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" set:html={barcode} />
+                        <span {...t("counter.query")}>{g("counter.query")}</span><span class="caret sl-caret"></span>
+                        <span class="beam"></span>
+                      </div>
+                      <span class="counter__mode">Generic or brand</span>
+                    </div>
+                    <div class="counter__row counter__row--head"><span>ITEM</span><span>BATCH</span><span>EXPIRY</span><span>QTY</span><span class="r">AMOUNT</span></div>
+                    {
+                      COUNTER_ITEMS.map(([generic, brand, batch, exp, near, qty, price], i) => (
+                        <div class="counter__row sl-ease" {...s({ background: `counter.lines.${i}.bg`, "border-color": `counter.lines.${i}.bd`, opacity: `counter.lines.${i}.op`, transform: `counter.lines.${i}.tf` })}>
+                          <span class="nm"><b>{generic}</b><small>{brand}</small></span>
+                          <span class="mono">{batch}</span>
+                          <span class="ex">{exp}{near && <em>{near}</em>}</span>
+                          <span>{qty}</span>
+                          <b class="r">{rs2(qty * price)}</b>
+                        </div>
+                      ))
+                    }
+                    <div class="counter__rx sl-fade" {...show("counter.rx")}>
+                      <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5BB7" stroke-width="2"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"></path></svg></span>
+                      <span><b>Prescription attached</b> · Dr. A. Fernando · photo saved with the bill</span>
+                    </div>
+                  </div>
+                  <div class="counter__bill">
+                    <b class="ttl">Bill</b>
+                    <span class="kv"><span>Items</span><span {...t("counter.count")}>{g("counter.count")}</span></span>
+                    <span class="kv"><span>Subtotal</span><span {...t("counter.sub")}>{g("counter.sub")}</span></span>
+                    <span class="kv"><span>Regular customer 5%</span><span class="disc" {...t("counter.disc")}>{g("counter.disc")}</span></span>
+                    <span class="kv total"><b>Total</b><b {...t("counter.total")}>{g("counter.total")}</b></span>
+                    <div class="counter__pay">
+                      {PAY.map((n, i) => <span class="sl-ease" {...s({ background: `counter.pay.${i}.bg`, color: `counter.pay.${i}.fg`, "border-color": `counter.pay.${i}.bd` })}>{n}</span>)}
+                    </div>
+                    <div class="counter__btn sl-ease" {...t("counter.btn")} {...s({ background: "counter.btnBg" })}>{g("counter.btn")}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="counter-tag sl-pulse" aria-hidden="true">LIVE COUNTER</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section" style="padding-bottom: 20px">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px; max-width: 760px">
+        <span class="eyebrow">// Built for the pharmacy counter</span>
+        <h2 class="h2">The restaurant POS, rebuilt for medicines.</h2>
+        <p class="copy">Same fast billing and the same back office. Tables and kitchen tickets are replaced by what a pharmacy needs every day.</p>
+      </div>
+      <div class="ph-features sl-rv">
+        {
+          FEATURES.map(([title, desc, icon]) => (
+            <div class="card sl-card ph-feature">
+              <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}></path></svg></span>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- BATCH & EXPIRY -->
+  <section id="expiry" class="section" style="padding-top: 110px; padding-bottom: 20px">
+    <div class="wrap ph-split">
+      <div class="ph-split__copy sl-rv">
+        <span class="eyebrow">// Batch &amp; expiry</span>
+        <h2 class="h2-sm">See what expires next, before it does.</h2>
+        <p class="copy">Every goods received note records the batch number and expiry date. The counter sells the earliest-expiring batch first, and the Web Admin Portal shows what is running out of date so it can be sold, discounted or returned in time.</p>
+        <ul class="checks checks--col">{expiryChecks.map((x) => <li><Check />{x}</li>)}</ul>
+      </div>
+      <div class="expiry card sl-rv" data-demo="expiry">
+        <div class="expiry__head">
+          <h3 id="expiry-title">Expiring soon</h3>
+          <div class="expiry__tabs" role="group" aria-labelledby="expiry-title">
+            {
+              WINDOWS.map((d, i) => (
+                <button type="button" class="sl-ease" data-pick={`window:${i}`} {...a({ "aria-pressed": `expiry.tabs.${i}.sel` })} {...s({ "border-color": `expiry.tabs.${i}.bd`, color: `expiry.tabs.${i}.fg`, background: `expiry.tabs.${i}.bg` })}>{d} days</button>
+              ))
+            }
+          </div>
+        </div>
+        <ul class="expiry__list">
+          {
+            EXPIRY_ROWS.map(([name, batch, qty, days, date, act], i) => (
+              <li class="sl-ease" {...s({ opacity: `expiry.rows.${i}.op`, "border-color": `expiry.rows.${i}.bd` })}>
+                <div class="top">
+                  <span><b>{name}</b><small class="mono">{batch} · {qty}</small></span>
+                  <span class="r"><b style={`color: ${expiryColour(days)}`}>{days} days</b><small>{date}</small></span>
+                </div>
+                <div class="bar"><div style={`width: ${Math.max(8, 100 - days)}%; background: ${expiryColour(days)}`}></div></div>
+                <span class="act sl-ease" {...s({ background: `expiry.rows.${i}.actBg`, color: `expiry.rows.${i}.actFg` })}>{act}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAME CORE -->
+  <section id="core" class="section" style="padding-top: 110px; padding-bottom: 20px">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 40px; max-width: 760px">
+        <span class="eyebrow">// Same core as Sentio POS</span>
+        <h2 class="h2-sm">Back office, payroll and the manager app, included.</h2>
+        <p class="copy">The pharmacy edition runs on the same platform as our restaurant POS, so you get the parts that are already proven in daily use.</p>
+      </div>
+      <div class="ph-core sl-rv">
+        {
+          core.map(([num, title, desc, href]) => (
+            <a class="card sl-card" href={href}>
+              <span class="mono">{num}</span>
+              <b>{title}</b>
+              <span>{desc}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="clients" class="section" style="padding-top: 110px; padding-bottom: 20px">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 36px; max-width: 640px">
+        <span class="eyebrow">// Our customers</span>
+        <h2 class="h2">Among the first pharmacies on Sentio.</h2>
+        <p class="copy">Our first pharmacy customers are already onboarded and moving to Sentio POS for Pharmacies, with Sentio Manager on their owners’ phones.</p>
+      </div>
+      <div class="customers sl-rv">
+        {PHARMACY_CUSTOMERS.map((c) => <CustomerCard customer={c} wide />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand>
+    <h2>Running a pharmacy?</h2>
+    <p>Sentio POS for Pharmacies is being built now. Book a demo to see it and to be among the first pharmacies to use it. Plans are priced per outlet, on request.</p>
+    <div class="btn-row" style="justify-content: center">
+      <a class="btn btn--primary btn--lg" href={ROUTES.demo}>Request a Demo</a>
+      <a class="btn btn--ghost btn--lg" href={ROUTES.pos}>Sentio POS for Restaurants</a>
+    </div>
+  </CtaBand>
+</SiteLayout>
+
+<script>
+  import { apply, run } from "../../../lib/bind";
+  import { frame, initialState, STATIC_TICKS } from "../../../lib/pharmacy-demo";
+
+  const state = initialState();
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const key = root.dataset.demo as keyof typeof STATIC_TICKS;
+    const render = (tick: number) => apply(root, frame(tick, state));
+    const demo = run(root, 1400, render, STATIC_TICKS[key]);
+
+    // Expiry windows: a click pins the window (auto-advance stops)
+    root.addEventListener("click", (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>("[data-pick]");
+      if (!btn) return;
+      const [k, v] = btn.dataset.pick!.split(":");
+      (state as any)[k] = Number(v);
+      render(demo.tick);
+    });
+  });
+</script>

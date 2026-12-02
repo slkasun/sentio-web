@@ -4,6 +4,7 @@
 export const ROUTES = {
   home: "/",
   pos: "/pos/",
+  pharmacy: "/pos/pharmacy/",
   manager: "/pos/manager-app/",
   work: "/work/vehicle-recovery-marketplace/",
   contact: "/contact/",

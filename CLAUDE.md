@@ -4,27 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Corporate website for **sentioLogic**, a software engineering company, plus the product site for its restaurant POS, **Sentio POS**. Built with **Astro** as a fully static, pre-rendered site (no client framework; only small vanilla scripts).
+Corporate website for **sentioLogic**, a software engineering company, plus the product sites for **Sentio POS** (restaurants), **Sentio POS for Pharmacies** (coming soon) and the **Sentio Manager** app (live). Built with **Astro** as a fully static, pre-rendered site (no client framework; only small vanilla scripts).
 
 ## Architecture
 
 - `src/pages/` — one file per URL (`trailingSlash: "always"`):
-  - `index.astro` — company home (hero orbit, stats, Sentio POS + Sentio Manager features, Services, Industries, About, Process, CTA)
+  - `index.astro` — company home (hero orbit, stats, three animated product cards: Sentio POS, Sentio Manager, Pharmacy POS; Services, Industries, About, Process, CTA)
   - `contact/index.astro` and `pos/demo/index.astro` — the shared `EnquiryForm` (Formspree + reCAPTCHA); `/pos/demo/` pre-selects the Sentio POS demo topic (as does the older `/contact/?topic=pos-demo`)
-  - `pos/index.astro` — Sentio POS product page (terminal, payment, Web Admin Portal and operations sections are animated HTML mock-ups)
-  - `pos/manager-app/index.astro` — Sentio Manager (coming soon) mobile app page
+  - `pos/index.astro` — Sentio POS product page (edition switch, customers `#clients`, animated terminal / payment / Web Admin Portal / operations mock-ups, Sentio Manager, integrations, plans `#pricing` from `PLANS`, FAQ)
+  - `pos/pharmacy/index.astro` — Sentio POS for Pharmacies (coming soon): live counter, features, Expiring soon board (`#expiry`), same-core cards (`#core`), customers (`#clients`); uses `SiteLayout nav="pharmacy"` and `pharmacy.css`
+  - `pos/manager-app/index.astro` — Sentio Manager (live) mobile app page
   - `work/vehicle-recovery-marketplace/index.astro` — anonymised case study ("Work" in the nav)
   - `privacy/`, `terms/` — company Privacy Policy and Terms of Use; `pos/privacy/`, `pos/terms/` — Sentio POS legal. All rendered from `src/content/legal/*.md`
   - `sitemap.xml.ts` — flat `/sitemap.xml` of every page except the 404
   - `404.astro`
-- `src/layouts/` — `BaseLayout` (document head, SEO, fonts, base CSS) → `SiteLayout` (company shell; `nav="manager"` variant, `minimal` for the contact page) / `PosLayout` (company logo + "Sentio POS" product header and footer)
-- `src/components/` — `Header.astro` (shared sticky header + mobile menu), `EnquiryForm.astro`, `SiteFooter.astro`, `pos/PosFooter.astro`, `LegalDocument.astro`, `Seo.astro`, `ui/` (`CtaBand`, `Check`), `manager/Phone.astro`
-- `src/data/site.ts` — routes, company details, reCAPTCHA key; `src/data/schema.ts` — JSON-LD nodes (Organization, WebSite, WebPage/ContactPage, SoftwareApplication, FAQPage, Article, BreadcrumbList) linked by `@id`
+- `src/layouts/` — `BaseLayout` (document head, SEO, fonts, base CSS) → `SiteLayout` (company shell; nav variants in the `NAVS` record: `company`, `manager`, `pharmacy`; `minimal` for the contact page) / `PosLayout` (company logo + "Sentio POS" product header and footer)
+- `src/components/` — `Header.astro` (shared sticky header + mobile menu), `EnquiryForm.astro`, `SiteFooter.astro`, `pos/PosFooter.astro`, `LegalDocument.astro`, `Seo.astro`, `ui/` (`CtaBand`, `Check`, `StatusBadge` live/soon pill, `CustomerCard`), `pos/EditionSwitch.astro` (restaurants / pharmacies pill switch), `manager/Phone.astro`
+- `src/data/site.ts` — routes, company details, reCAPTCHA key; `src/data/customers.ts` — restaurant and pharmacy customers (logos in `public/assets/clients/*.webp`, shown with `CustomerCard`); `src/data/schema.ts` — JSON-LD nodes (Organization, WebSite, WebPage/ContactPage, SoftwareApplication for Sentio POS and the pharmacy edition, FAQPage, Article, BreadcrumbList) linked by `@id`
 - `src/content/legal/` — legal Markdown: `privacy.md` / `terms.md` (Sentio POS), `site-privacy.md` / `site-terms.md` (company). Frontmatter: title, description, summary, effective, updated. Section numbers are added automatically
 - `src/lib/legal.ts` — placeholder guard: any `[bracketed]` text left in the legal Markdown shows as a "To be confirmed" marker in dev, and **fails `npm run build`** so drafts can't be released. `ALLOW_LEGAL_PLACEHOLDERS=1 npm run build` builds a preview anyway
-- Animated mock-ups: `src/lib/{pos,manager,work}-demo.ts` are pure `frame(tick)` functions (ported from the design canvas). Astro renders one static frame (complete without JS / under reduced motion); `src/lib/bind.ts` re-renders elements marked `data-t` / `data-s` / `data-a` / `data-c` / `data-if` on each tick, only while the section is on screen
+- Animated mock-ups: `src/lib/{pos,manager,work,pharmacy,home}-demo.ts` are pure `frame(tick)` functions (ported from the design canvas). Astro renders one static frame (complete without JS / under reduced motion); `src/lib/bind.ts` re-renders elements marked `data-t` / `data-s` / `data-a` / `data-c` / `data-if` on each tick, only while the section is on screen. `src/lib/format.ts` has the shared `rs0` / `rs2` rupee formatters
 - `src/scripts/form-handler.js` — contact form: topic radios, inline validation, reCAPTCHA v3 token, AJAX POST to Formspree, "message sent" panel
-- `src/styles/` — `tokens.css` (self-hosted fonts: Inter and Space Grotesk as variable fonts via @fontsource-variable, preloaded in `BaseLayout`; JetBrains Mono 400/500 via @fontsource; plus `:root` tokens), `base.css` (shared: header/footer, buttons, cards, motion), page CSS imported by each page: `home.css`, `pos.css`, `manager.css`, `work.css`, `contact.css`, `legal.css`
+- `src/styles/` — `tokens.css` (self-hosted fonts: Inter and Space Grotesk as variable fonts via @fontsource-variable, preloaded in `BaseLayout`; JetBrains Mono 400/500 via @fontsource; plus `:root` tokens), `base.css` (shared: header/footer, buttons, cards, motion), page CSS imported by each page: `home.css`, `pos.css`, `pharmacy.css`, `manager.css`, `work.css`, `contact.css`, `legal.css`
 - `public/` — static files: `assets/` (logos, `og-image.png`), `favicon/`, `robots.txt`, `site.webmanifest`, `_headers`, `_redirects`
 - Brand masters: `public/assets/logo-primary.svg` / `.png` (dark text, for light backgrounds), `public/assets/logo-light.svg` (light text, used on the site), `public/assets/symbol.svg` (the bare symbol). the OG images came with the SEO pack (Nov 2026)
 - Favicons (`public/favicon/`): the official set, the symbol in teal on a dark rounded square: `favicon.svg`, `favicon.ico` (16/32), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (listed in `site.webmanifest`)

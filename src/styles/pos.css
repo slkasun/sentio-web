@@ -290,6 +290,39 @@
 }
 @media (max-width: 400px) { .integrations { grid-template-columns: 1fr; } .integration { padding: 26px; } }
 
+/* Pricing */
+.billing-note { display: flex; flex-direction: column; gap: 4px; padding: 16px 22px; border-radius: 16px; border: 1px solid var(--line-3); background: var(--surface); font-size: 14px; }
+.billing-note b { font-weight: 600; }
+.billing-note span { color: var(--faint); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch; }
+.plan { position: relative; padding: 32px 28px; border-radius: 22px; border: 1px solid rgba(150,180,210,.18); background: var(--surface); display: flex; flex-direction: column; gap: 20px; }
+.plan--popular { border-color: var(--accent); background: #0b1a24; box-shadow: 0 0 0 1px var(--accent), 0 30px 80px -40px var(--accent); }
+.plan__flag { position: absolute; top: -13px; left: 28px; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.plan__head { display: flex; flex-direction: column; gap: 6px; }
+.plan__head h3 { font-family: var(--font-display); font-size: 24px; font-weight: 600; }
+.plan__head span, .plan__price span { font-size: 14px; color: var(--faint); line-height: 1.5; }
+.plan__price { display: flex; flex-direction: column; gap: 4px; }
+.plan__price b { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.plan__price span { font-size: 13px; }
+.plan .btn--ghost { border-color: rgba(150,180,210,.35); }
+.plan__list { margin: 0; padding: 18px 0 0; list-style: none; border-top: 1px solid rgba(150,180,210,.14); display: flex; flex-direction: column; gap: 11px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.plan__list li { display: flex; gap: 10px; }
+.plan__list svg { flex: none; margin-top: 2px; }
+.plan__list .lead { font-size: 13px; color: var(--faint); }
+.addon { margin-top: 16px; border-radius: 22px; border: 1px solid rgba(124,242,210,.25); background: #08131c; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.addon__copy { display: flex; align-items: center; gap: 20px; flex: 1 1 420px; min-width: 0; }
+.addon__ico { width: 52px; height: 52px; border-radius: 14px; border: 1px solid rgba(124,242,210,.35); flex: none; display: flex; align-items: center; justify-content: center; }
+.addon__copy > div, .addon__end > div { display: flex; flex-direction: column; gap: 4px; }
+.addon__copy .mono { font-size: 11px; letter-spacing: .12em; color: var(--eyebrow); }
+.addon__copy b { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.addon__copy > div > span:last-child { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.addon__end { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.addon__end b { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.addon__end > div > span { font-size: 12.5px; color: var(--faint); }
+.addon__end .btn { min-height: 46px; padding: 12px 20px; font-size: 14px; }
+.plans-note { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 13.5px; color: var(--faint); line-height: 1.6; }
+@media (max-width: 600px) { .addon { padding: 24px 22px; } .addon__copy { flex-basis: 100%; align-items: flex-start; } }
+
 /* FAQ */
 .faq { max-width: 900px; margin: 0 auto; }
 .faq__list { border-top: 1px solid var(--line-2); }

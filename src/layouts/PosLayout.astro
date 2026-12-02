@@ -11,18 +11,18 @@ import { ROUTES } from "../data/site";
 type Props = import("astro/types").ComponentProps<typeof BaseLayout>;
 
 const links = [
-  { href: "/pos/#overview", label: "Overview" },
-  { href: "/pos/#terminal", label: "POS Terminal" },
-  { href: "/pos/#admin", label: "Web Admin Portal" },
+  { href: "/pos/#terminal", label: "Terminal" },
+  { href: "/pos/#admin", label: "Admin Portal" },
   { href: "/pos/#operations", label: "Inventory & Payroll" },
   { href: "/pos/#integrations", label: "Integrations" },
   { href: ROUTES.manager, label: "Manager App" },
+  { href: "/pos/#pricing", label: "Pricing" },
 ];
 ---
 
 <BaseLayout {...Astro.props}>
   <slot name="head" slot="head" />
-  <Header label="Sentio POS" links={links} cta={{ href: ROUTES.demo, label: "Request a Demo", primary: true }} product={{ href: "/pos/", label: "Sentio POS" }} />
+  <Header label="Sentio POS" links={links} cta={{ href: ROUTES.demo, label: "Request a Demo", primary: true }} product={{ href: "/pos/#overview", label: "Sentio POS" }} />
   <main id="main">
     <slot />
   </main>

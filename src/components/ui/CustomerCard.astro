@@ -1,0 +1,26 @@
+---
+/** A customer: logo tile, name, type and area, website or address, and the products they run. */
+import type { Customer } from "../../data/customers";
+
+interface Props { customer: Customer; wide?: boolean }
+const { customer: c, wide = false } = Astro.props;
+const link = '<path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"></path><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"></path>';
+const pin = '<path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"></path><circle cx="12" cy="9.5" r="2.4"></circle>';
+---
+
+<a class="customer card sl-card" href={c.href} target="_blank" rel="noopener">
+  <div class="customer__head">
+    <span class:list={["customer__logo", { "customer__logo--wide": wide }]}>
+      <img src={c.logo.src} alt={`${c.name} logo`} width={c.logo.width} height={c.logo.height} loading="lazy" decoding="async" />
+    </span>
+    <span class="customer__id">
+      <b>{c.name}</b>
+      <span>{c.kind}</span>
+      <span class="customer__line">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" set:html={c.line.icon === "pin" ? pin : link} />
+        {c.line.text}
+      </span>
+    </span>
+  </div>
+  <div class="customer__chips">{c.products.map((p) => <span>{p}</span>)}</div>
+</a>

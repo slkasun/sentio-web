@@ -2,6 +2,7 @@
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import CtaBand from "../../../components/ui/CtaBand.astro";
 import Check from "../../../components/ui/Check.astro";
+import StatusBadge from "../../../components/ui/StatusBadge.astro";
 import Phone from "../../../components/manager/Phone.astro";
 import { breadcrumbs, webPage, POS_SOFTWARE_ID } from "../../../data/schema";
 import { ROUTES } from "../../../data/site";
@@ -43,7 +44,7 @@ const heroChips = ["Works with Sentio POS", "One outlet or many", "Role-based ac
 
 const title = "Sentio Manager | Restaurant Manager App for Sentio POS";
 const description =
-  "Sentio Manager, coming soon: the mobile app for restaurant managers using Sentio POS. Approve expenses and advances, check day-end reports and track cheques.";
+  "Sentio Manager: the mobile app for restaurant managers using Sentio POS. Approve expenses and advances, check day-end reports and track supplier cheques.";
 const jsonLd = [
   webPage(ROUTES.manager, title, description, "WebPage", { about: { "@id": POS_SOFTWARE_ID } }),
   breadcrumbs(ROUTES.manager, [
@@ -72,7 +73,7 @@ const jsonLd = [
         <a class="back-link" href={ROUTES.pos}>← Sentio POS</a>
         <div class="badge-row">
           <span class="badge">Sentio Manager · Mobile app</span>
-          <span class="badge badge--soon"><span class="dot sl-pulse"></span>Coming soon</span>
+          <StatusBadge status="live" size="md" />
         </div>
         <h1>Your outlets,<br /><span class="accent">in your pocket.</span></h1>
         <p class="lede">Sentio Manager is the mobile app for restaurant managers and owners using Sentio POS. Approve expenses and staff requests, check day-end reports, keep track of supplier cheques and see sales and stock for every outlet, wherever you are.</p>
@@ -381,11 +382,11 @@ const jsonLd = [
   </section>
 
   <CtaBand>
-    <h2 style="font-size: clamp(34px, 4.6vw, 62px)">Be first to use Sentio Manager.</h2>
-    <p>Sentio Manager is in development. Book a Sentio POS demo and we will show you the manager app and let you know when it is ready for your outlets.</p>
+    <h2 style="font-size: clamp(34px, 4.6vw, 62px)">See Sentio Manager in action.</h2>
+    <p>Sentio Manager already runs alongside Sentio POS at Kurundu in Piliyandala and Saiware in Attidiya. Add it to any Sentio POS plan and ask us for a quote for your outlets.</p>
     <div class="btn-row" style="justify-content: center">
       <a class="btn btn--primary btn--lg" href={ROUTES.demo}>Request a Demo</a>
-      <a class="btn btn--ghost btn--lg" href={ROUTES.pos}>Explore Sentio POS</a>
+      <a class="btn btn--ghost btn--lg" href="/pos/#pricing">See Pricing</a>
     </div>
   </CtaBand>
 </SiteLayout>

@@ -1,6 +1,10 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
+import StatusBadge from "../components/ui/StatusBadge.astro";
+import { binder } from "../lib/bind";
+import { staticFrame, MGR_TILES, PH_ITEMS } from "../lib/home-demo";
+import { rs2 } from "../lib/format";
 import { organization, website, webPage } from "../data/schema";
 import { ROUTES } from "../data/site";
 import "../styles/home.css";
@@ -59,6 +63,10 @@ const stages = [
   { title: "Build", detail: "Iterative delivery you can see and test along the way." },
   { title: "Evolve", detail: "Support and improvement as your business changes." },
 ];
+
+const V = staticFrame();
+const { g, t, s } = binder(V);
+const barcode = '<path d="M3 5v14M6 5v14M10 5v14M13 5v14M17 5v14M21 5v14"></path>';
 
 const posChips = ["POS Terminal", "Web Admin Portal", "Inventory", "Recipe costing", "Payroll · EPF/ETF", "Multi-outlet"];
 const tables = [
@@ -126,49 +134,92 @@ const jsonLd = [organization, website, webPage("/", title, description, "WebPage
     </div>
   </section>
 
-  <!-- FEATURED PRODUCT -->
-  <section class="product" aria-labelledby="pos-title">
+  <!-- PRODUCT: SENTIO POS -->
+  <section class="product" aria-labelledby="pos-title" data-demo="pos">
     <div class="wrap">
       <div class="panel sl-rv">
         <div class="bg-layer sl-dots" style="opacity: .6" aria-hidden="true"></div>
         <div class="product__copy">
-          <span class="eyebrow">Featured product · 001</span>
+          <div class="status-row"><span class="eyebrow">Restaurant POS</span><StatusBadge status="live" /></div>
           <h2 id="pos-title">Sentio POS</h2>
           <p>The end-to-end restaurant POS system. A fast service terminal and a Web Admin Portal, with inventory, recipe costing and EPF/ETF payroll built in. One system, every outlet.</p>
           <div class="chips">{posChips.map((c) => <span class="chip">{c}</span>)}</div>
           <a class="btn btn--primary" href={ROUTES.pos}>Explore Sentio POS</a>
         </div>
-        <div class="mini" role="img" aria-label="Sentio POS table floor with tables changing between available, occupied and reserved">
-          <div class="mini__screen">
-            <div class="mini__scan sl-scan" aria-hidden="true"></div>
-            <div class="mini__bar"><span><b>Sentio POS</b> <small>· Main Street outlet</small></span><span class="shift">Shift: N. Silva</span></div>
+        <div class="mini" role="img" aria-label="Sentio POS table floor with tables changing between available, occupied and reserved, and today's orders and sales">
+          <div class="mini__screen" aria-hidden="true">
+            <div class="mini__scan sl-scan"></div>
+            <div class="mini__bar">
+              <span><b>Sentio POS</b> <small>· Main Street outlet</small></span>
+              <span class="mini__pills"><span class="sl-ease" {...t("pos.chip")} {...s({ background: "pos.chipBg", color: "pos.chipFg" })}>{g("pos.chip")}</span><span class="shift">Shift: N. Silva</span></span>
+            </div>
             <div class="mini__tabs"><span class="on">Dine-in</span><span>Takeaway</span><span>Delivery</span><span class="app">App Orders</span></div>
             <div class="mini__tables">
-              {tables.map(([t, s, d]) => <div style={`animation-delay: ${d}`}><b>{t}</b><br /><span>{s} seats</span></div>)}
+              {tables.map(([name, seats, delay]) => <div style={`animation-delay: ${delay}`}><b>{name}</b><br /><span>{seats} seats</span></div>)}
             </div>
+            <div class="mini__foot"><span>Orders today <b {...t("pos.orders")}>{g("pos.orders")}</b></span><span>Sales today <b class="g" {...t("pos.sales")}>{g("pos.sales")}</b></span></div>
           </div>
+          <div class="mini-toast sl-mpop" style="left: -18px; bottom: 54px" aria-hidden="true"><span class="pip sl-pulse"></span><span><b {...t("pos.tTitle")}>{g("pos.tTitle")}</b><small {...t("pos.tSub")}>{g("pos.tSub")}</small></span></div>
           <div class="mini__live sl-pulse" aria-hidden="true">LIVE FLOOR</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PRODUCT 002 -->
-  <section class="product product--soon" aria-labelledby="manager-title">
+  <!-- PRODUCT: SENTIO MANAGER -->
+  <section class="product product--compact" aria-labelledby="manager-title" data-demo="mgr">
     <div class="wrap">
       <div class="panel sl-rv">
         <div class="bg-layer sl-dots" style="opacity: .4" aria-hidden="true"></div>
         <div class="product__copy">
-          <div class="soon-row"><span class="eyebrow">Product · 002</span><span class="badge badge--soon"><span class="dot sl-pulse"></span>Coming soon</span></div>
+          <div class="status-row"><span class="eyebrow">Manager app</span><StatusBadge status="live" /></div>
           <h2 id="manager-title">Sentio Manager</h2>
           <p>The mobile app for restaurant managers and owners. Approve expenses and staff requests, check day-end reports, track supplier cheques and see sales for every outlet from your phone.</p>
-          <a class="btn btn--outline" href={ROUTES.manager}>Explore Sentio Manager</a>
+          <a class="btn btn--primary" href={ROUTES.manager}>Explore Sentio Manager</a>
         </div>
-        <div class="queue" aria-label="Sample Sentio Manager work queue">
-          <div><small>Expenses</small><b>4 bills to review</b></div>
-          <div><small>People Requests</small><b>3 leave &amp; advances</b></div>
-          <div><small>Day End</small><b>3 reports to check</b></div>
-          <div><small>Cheques due tomorrow</small><b class="due">Rs 22,500.00</b></div>
+        <div class="queue" role="img" aria-label="Sentio Manager work queue: expenses, people requests and day-end reports being approved, and cheques due tomorrow">
+          {
+            MGR_TILES.map(([title], i) => (
+              <div class="tile sl-ease" aria-hidden="true" {...s({ background: `mgr.rows.${i}.bg`, "border-color": `mgr.rows.${i}.bd`, transform: `mgr.rows.${i}.tf` })}>
+                <small>{title}<em class="sl-ease" {...t(`mgr.rows.${i}.count`)} {...s({ background: `mgr.rows.${i}.cBg`, color: `mgr.rows.${i}.cFg` })}>{g(`mgr.rows.${i}.count`)}</em></small>
+                <b {...t(`mgr.rows.${i}.sub`)}>{g(`mgr.rows.${i}.sub`)}</b>
+              </div>
+            ))
+          }
+          <div class="tile tile--due" aria-hidden="true"><small>Cheques due tomorrow</small><b class="due">Rs 22,500.00</b></div>
+          <div class="mini-toast sl-mpop" style="right: 12px; bottom: -38px" aria-hidden="true"><span class="pip sl-pulse"></span><span><b {...t("mgr.tTitle")}>{g("mgr.tTitle")}</b><small {...t("mgr.tSub")}>{g("mgr.tSub")}</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT: PHARMACY POS -->
+  <section class="product product--compact" aria-labelledby="pharmacy-title" data-demo="ph">
+    <div class="wrap">
+      <div class="panel sl-rv">
+        <div class="bg-layer sl-dots" style="opacity: .4" aria-hidden="true"></div>
+        <div class="product__copy">
+          <div class="status-row"><span class="eyebrow">Pharmacy POS</span><StatusBadge status="soon" /></div>
+          <h2 id="pharmacy-title">Sentio POS for Pharmacies</h2>
+          <p>The retail edition of Sentio POS. Barcode billing, batch and expiry tracking, generic and brand names, prescriptions and supplier returns, on the same back office and manager app.</p>
+          <a class="btn btn--primary" href={ROUTES.pharmacy}>Explore Pharmacy POS</a>
+        </div>
+        <div class="phbill" role="img" aria-label="Sentio POS for Pharmacies: medicines scanned with their batch and expiry, then paid by LankaQR">
+          <div class="phbill__scan" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" set:html={barcode} />
+            <span class="q" {...t("ph.query")}>{g("ph.query")}</span>
+            <span class="tag sl-ease" {...t("ph.tag")} {...s({ background: "ph.tagBg", color: "ph.tagFg" })}>{g("ph.tag")}</span>
+            <span class="beam"></span>
+          </div>
+          {
+            PH_ITEMS.map(([name, brand, price, exp, near], i) => (
+              <div class="phbill__row sl-ease" aria-hidden="true" {...s({ opacity: `ph.rows.${i}.op`, transform: `ph.rows.${i}.tf`, "border-color": `ph.rows.${i}.bd` })}>
+                <span><b>{name}</b><small>{brand}</small></span>
+                <span class="r"><b>{rs2(price)}</b><em class:list={{ near }}>{exp}</em></span>
+              </div>
+            ))
+          }
+          <div class="phbill__total sl-ease" aria-hidden="true" {...s({ background: "ph.totBg", color: "ph.totFg" })}><b {...t("ph.totLabel")}>{g("ph.totLabel")}</b><b {...t("ph.total")}>{g("ph.total")}</b></div>
         </div>
       </div>
     </div>
@@ -275,3 +326,24 @@ const jsonLd = [organization, website, webPage("/", title, description, "WebPage
     <a class="btn btn--primary btn--lg" href={ROUTES.contact}>Discuss Your Project</a>
   </CtaBand>
 </SiteLayout>
+
+<script>
+  import { apply, run } from "../lib/bind";
+  import { frame, STATIC_TICKS } from "../lib/home-demo";
+
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const key = root.dataset.demo as keyof typeof STATIC_TICKS;
+    // The toast's CSS fade (4.5 s) matches its text cycle (3 ticks × 1.5 s); restart the fade on each
+    // new message so the swap never happens while the toast is fully visible.
+    const toast = root.querySelector<HTMLElement>(".mini-toast");
+    let shown = "";
+    run(root, 1500, (tick) => {
+      apply(root, frame(tick));
+      if (!toast || toast.textContent === shown) return;
+      shown = toast.textContent ?? "";
+      toast.style.animation = "none";
+      void toast.offsetWidth;
+      toast.style.animation = "";
+    }, STATIC_TICKS[key]);
+  });
+</script>

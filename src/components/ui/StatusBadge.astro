@@ -1,0 +1,9 @@
+---
+/** Product status pill: LIVE (accent) or Coming soon (amber). Flip a product's status with one prop. */
+interface Props { status: "live" | "soon"; size?: "sm" | "md" }
+const { status, size = "sm" } = Astro.props;
+---
+
+<span class:list={["badge", status === "live" ? "badge--live" : "badge--soon", { "badge--md": size === "md" }]}>
+  <span class="dot sl-pulse"></span>{status === "live" ? "Live" : "Coming soon"}
+</span>

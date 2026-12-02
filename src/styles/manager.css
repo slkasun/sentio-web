@@ -9,8 +9,6 @@
 .mgr-hero__copy .chip { padding: 8px 14px; font-size: 14px; }
 .back-link { align-self: flex-start; font-size: 14px; color: var(--faint); min-height: 44px; display: inline-flex; align-items: center; }
 .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.badge-row .badge--soon { padding: 7px 14px; font-size: 12px; }
-.badge-row .badge--soon .dot { width: 7px; height: 7px; }
 
 .phone-wrap { flex: 0 0 auto; margin: 0 auto; position: relative; }
 .phone-glow { position: absolute; inset: 40px -30px; border-radius: 60px; background: radial-gradient(closest-side, rgba(124,242,210,.27), transparent); filter: blur(30px); }

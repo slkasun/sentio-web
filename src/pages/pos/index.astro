@@ -2,10 +2,14 @@
 import PosLayout from "../../layouts/PosLayout.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
 import Check from "../../components/ui/Check.astro";
+import StatusBadge from "../../components/ui/StatusBadge.astro";
+import CustomerCard from "../../components/ui/CustomerCard.astro";
+import EditionSwitch from "../../components/pos/EditionSwitch.astro";
+import { RESTAURANT_CUSTOMERS } from "../../data/customers";
 import { posSoftware, POS_SOFTWARE_ID, faqPage, breadcrumbs, webPage } from "../../data/schema";
 import { ROUTES } from "../../data/site";
 import { binder } from "../../lib/bind";
-import { staticFrame, MENU, PAY_METHODS, MARQUEE, ADMIN_TABS, OPS_TABS, STAGES, REC_ROWS, PERMS, FAQS, fmt } from "../../lib/pos-demo";
+import { staticFrame, MENU, PAY_METHODS, MARQUEE, ADMIN_TABS, OPS_TABS, STAGES, REC_ROWS, PERMS, FAQS, PLANS, fmt } from "../../lib/pos-demo";
 import "../../styles/pos.css";
 
 const V = staticFrame();
@@ -65,6 +69,7 @@ const jsonLd = [
   <!-- HERO -->
   <section id="overview" class="pos-hero sl-grid">
     <div class="wrap pos-hero__copy">
+      <EditionSwitch active="restaurants" />
       <p class="badge"><span class="dot sl-pulse"></span>Restaurant POS and management system</p>
       <h1 class="pos-hero__title">Every order. Every outlet.<br /><span class="glow">One clearer view.</span></h1>
       <p class="lede">Sentio POS is an end-to-end restaurant management system. It covers billing, tables, kitchen tickets, inventory, recipe costing and payroll, with a Web Admin Portal for every outlet.</p>
@@ -154,6 +159,20 @@ const jsonLd = [
           <p>Product organisation, outlet configuration and reporting. Control every outlet from the browser.</p>
           <span class="go">See it in action</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="clients" class="section" style="padding-top: 110px; padding-bottom: 20px">
+    <div class="wrap">
+      <div class="sec-head sl-rv" style="margin-bottom: 36px; max-width: 640px">
+        <span class="eyebrow">// Our customers</span>
+        <h2 class="h2">Already running service on Sentio.</h2>
+        <p class="copy">Our customers are already running Sentio POS every day: taking orders, running their kitchens and closing their day, with Sentio Manager on their managers’ phones.</p>
+      </div>
+      <div class="customers sl-rv">
+        {RESTAURANT_CUSTOMERS.map((c) => <CustomerCard customer={c} />)}
       </div>
     </div>
   </section>
@@ -670,7 +689,7 @@ const jsonLd = [
       <div class="panel sl-rv">
         <div class="bg-layer sl-dots" style="opacity: .4" aria-hidden="true"></div>
         <div class="mgr__copy">
-          <div class="soon-row" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span class="eyebrow">// Sentio Manager</span><span class="badge badge--soon"><span class="dot sl-pulse"></span>Coming soon</span></div>
+          <div class="status-row"><span class="eyebrow">// Sentio Manager</span><StatusBadge status="live" /></div>
           <h2 class="h2-sm">Run every outlet from your phone.</h2>
           <p>Sentio Manager is the mobile companion to Sentio POS. Managers approve expenses, leave and salary advances, check day-end reports, track supplier cheques and see sales and stock, with access set by their role.</p>
           <a class="btn btn--primary" href={ROUTES.manager}>Explore Sentio Manager</a>
@@ -714,6 +733,50 @@ const jsonLd = [
     </div>
   </section>
 
+  <!-- PRICING -->
+  <section id="pricing" class="section">
+    <div class="wrap">
+      <div class="sec-head sec-head--split sl-rv" style="margin-bottom: 40px">
+        <div style="max-width: 640px">
+          <span class="eyebrow">// Pricing</span>
+          <h2 class="h2">Simple plans, priced per outlet.</h2>
+          <p class="copy">Start with billing and grow into inventory and payroll. Change plans as your restaurant changes, and add the Sentio Manager app to any plan.</p>
+        </div>
+        <div class="billing-note"><b>Monthly or yearly billing</b><span>Priced per outlet. Ask us for a quote.</span></div>
+      </div>
+      <div class="plans sl-rv">
+        {
+          PLANS.map((p) => (
+            <article class:list={["plan", { "plan--popular": p.popular }]} aria-labelledby={`plan-${p.name.toLowerCase()}`}>
+              {p.popular && <span class="plan__flag">Most popular</span>}
+              <div class="plan__head"><h3 id={`plan-${p.name.toLowerCase()}`}>{p.name}</h3><span>{p.tag}</span></div>
+              <div class="plan__price"><b>Price on request</b><span>Per outlet, billed monthly or yearly</span></div>
+              <a class:list={["btn", p.popular ? "btn--primary" : "btn--ghost"]} href={ROUTES.demo}>Get a Quote<span class="sr-only"> for the {p.name} plan</span></a>
+              <ul class="plan__list">
+                <li class="lead">{p.lead}</li>
+                {p.features.map((f) => <li><Check size={17} />{f}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <div class="addon sl-rv">
+        <div class="addon__copy">
+          <span class="addon__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M10 18h4"></path></svg></span>
+          <div><span class="mono">ADD-ON · ANY PLAN</span><b>Sentio Manager app</b><span>Approvals, day-end checks, cheques, sales and stock on the manager’s phone.</span></div>
+        </div>
+        <div class="addon__end">
+          <div><b>Add to any plan</b><span>Priced per outlet, on request</span></div>
+          <a class="btn btn--outline" href={ROUTES.manager}>See the app</a>
+        </div>
+      </div>
+      <div class="plans-note sl-rv">
+        <span>Plans are priced per outlet. Every plan includes the Uber Eats integration when it launches, at no extra cost. POS hardware is not included.</span>
+        <span>Running 10 or more outlets? <a href={ROUTES.demo}>Talk to us about volume pricing.</a></span>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section" aria-labelledby="faq-title">
     <div class="wrap faq">
@@ -739,7 +802,7 @@ const jsonLd = [
 
   <CtaBand ring="bl">
     <h2>See Sentio POS on <span class="accent">your</span> floor.</h2>
-    <p>Tell us your business type, number of outlets, dine-in or takeaway needs and what you’d like to see. Pricing, setup and configuration are tailored to you.</p>
+    <p>Tell us your business type, number of outlets, dine-in or takeaway needs and what you’d like to see. We will help you choose the right plan and set it up for your outlets.</p>
     <a class="btn btn--primary btn--lg" href={ROUTES.demo}>Request a Demo</a>
   </CtaBand>
 </PosLayout>

@@ -2,8 +2,10 @@
  * Sentio POS page mock-ups as one pure function of a tick (ported from the design's DCLogic).
  * Each section reads its own key: floor, bill, pay, admin, ops, day.
  */
+import { rs0 } from "./format";
+
 const ACCENT = "#7CF2D2";
-export const fmt = (n: number) => "Rs " + Math.round(n).toLocaleString("en-US");
+export const fmt = rs0;
 
 export interface PosState {
   adminTab: number | null;
@@ -36,13 +38,28 @@ export const PERMS = [
   ["Apply discounts", "Billing"], ["Void items", "Billing"], ["Cancel sent items", "Kitchen"], ["Accept advances", "Payments"],
   ["Close shift & day-end", "Operations"], ["View sales reports", "Reports"], ["Edit products & prices", "Products"], ["Manage floors & tables", "Settings"],
 ];
+/** Subscription plans (priced per outlet, on request). Feeds the pricing cards; no JSON-LD offers until prices are published (Google rejects an Offer without a price). */
+export const PLANS = [
+  {
+    name: "Essential", tag: "For cafés, takeaways and single outlets getting started.", lead: "Everything to take orders and get paid:",
+    features: ["POS Terminal for dine-in and takeaway", "Tables, KOT and printed bills", "Cash, card and LankaQR payments", "Discounts, advances and receipts", "Web Admin Portal with sales reports", "User roles and permissions"],
+  },
+  {
+    name: "Growth", tag: "For busy restaurants that want control of stock and food cost.", lead: "Everything in Essential, plus:", popular: true,
+    features: ["Inventory, purchases and suppliers", "Goods received notes and stocktakes", "Supplier bill scanning", "Recipe costing and food cost %", "Wastage and low-stock alerts", "Google Calendar Sync for reservations"],
+  },
+  {
+    name: "Complete", tag: "For restaurants and chains running their team on one system.", lead: "Everything in Growth, plus:",
+    features: ["Payroll with EPF, ETF and APIT", "Attendance and leave", "Salary advances, loans and payslips", "Reports across all your outlets", "Stock transfers between outlets", "Priority support"],
+  },
+];
 export const FAQS = [
   { q: "What should a growing restaurant look for in a POS system?", a: "One system that covers billing, tables and KOT, inventory, recipe costing and payroll, with reporting across outlets. Sentio POS is built by SentioLogic to cover all of these for restaurants, cafés and chains." },
   { q: "Does Sentio POS include inventory management?", a: "Yes. Track stock on hand, purchases, suppliers, goods received notes, stocktakes, wastage and low-stock alerts. Supplier bills can be scanned and verified before they update stock, and recipes deplete stock as items sell." },
   { q: "Does it handle Sri Lankan payroll, including EPF, ETF and APIT?", a: "Yes. Payroll calculates EPF (8% employee, 12% employer), ETF (3%) and APIT for each employee, with attendance, leave, salary advances, loans and payslips." },
   { q: "Are the POS and Admin Portal separate products?", a: "No. They are two parts of one product: the POS Terminal for service teams and the Web Admin Portal for management." },
   { q: "Can I manage multiple outlets?", a: "Yes. Multi-outlet management works through outlet settings, outlet-based product availability and outlet reporting." },
-  { q: "How much does Sentio POS cost?", a: "Pricing isn’t published. Contact SentioLogic for pricing, setup and configuration tailored to your business." },
+  { q: "How much does Sentio POS cost?", a: "Sentio POS is a subscription priced per outlet, with three plans: Essential, Growth and Complete. Growth adds inventory and recipe costing, and Complete adds payroll. You can pay monthly or yearly, and the Sentio Manager app is an optional add-on. Contact us for a quote for your outlets." },
   { q: "Do you support delivery, loyalty and split bills?", a: "These are on the product roadmap rather than in the current core offering. Ask us about availability." },
   { q: "Will it work with my existing hardware?", a: "Share your terminal, printer and customer-display models when you enquire and we’ll check compatibility." },
 ];

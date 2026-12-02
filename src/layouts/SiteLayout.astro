@@ -1,7 +1,8 @@
 ---
 /**
  * Company site layout: sentioLogic header and footer.
- * `nav="manager"` is the Sentio Manager page's header (Manager link + demo CTA);
+ * `nav` picks the header variant from NAVS: company, manager (Manager link + demo CTA) or pharmacy
+ * (in-page section links + primary demo CTA);
  * `minimal` is the contact page's shell (logo + "Back to site", legal bar only).
  */
 import BaseLayout from "./BaseLayout.astro";
@@ -10,30 +11,47 @@ import SiteFooter from "../components/SiteFooter.astro";
 import { ROUTES } from "../data/site";
 
 type Props = import("astro/types").ComponentProps<typeof BaseLayout> & {
-  nav?: "company" | "manager";
+  nav?: "company" | "manager" | "pharmacy";
   current?: string;
   minimal?: boolean;
 };
 
 const { nav = "company", current, minimal = false, ...seo } = Astro.props;
 
-const links =
-  nav === "manager"
-    ? [
-        { href: ROUTES.pos, label: "Sentio POS" },
-        { href: ROUTES.manager, label: "Sentio Manager" },
-        { href: ROUTES.work, label: "Work" },
-        { href: "/#services", label: "Services" },
-        { href: "/#about", label: "About Us" },
-      ]
-    : [
-        { href: ROUTES.pos, label: "Sentio POS" },
-        { href: ROUTES.work, label: "Work" },
-        { href: "/#services", label: "Services" },
-        { href: "/#industries", label: "Industries" },
-        { href: "/#about", label: "About Us" },
-      ];
-const cta = nav === "manager" ? { href: ROUTES.demo, label: "Request a Demo" } : { href: ROUTES.contact, label: "Let’s Talk" };
+type Nav = { links: { href: string; label: string }[]; cta: { href: string; label: string; primary?: boolean } };
+const NAVS: Record<NonNullable<Props["nav"]>, Nav> = {
+  company: {
+    links: [
+      { href: ROUTES.pos, label: "Sentio POS" },
+      { href: ROUTES.work, label: "Work" },
+      { href: "/#services", label: "Services" },
+      { href: "/#industries", label: "Industries" },
+      { href: "/#about", label: "About Us" },
+    ],
+    cta: { href: ROUTES.contact, label: "Let’s Talk" },
+  },
+  manager: {
+    links: [
+      { href: ROUTES.pos, label: "Sentio POS" },
+      { href: ROUTES.manager, label: "Sentio Manager" },
+      { href: ROUTES.work, label: "Work" },
+      { href: "/#services", label: "Services" },
+      { href: "/#about", label: "About Us" },
+    ],
+    cta: { href: ROUTES.demo, label: "Request a Demo" },
+  },
+  pharmacy: {
+    links: [
+      { href: "#features", label: "Features" },
+      { href: "#expiry", label: "Batch & Expiry" },
+      { href: "#core", label: "Admin & Payroll" },
+      { href: ROUTES.manager, label: "Manager App" },
+      { href: "#clients", label: "Clients" },
+    ],
+    cta: { href: ROUTES.demo, label: "Request a Demo", primary: true },
+  },
+};
+const { links, cta } = NAVS[nav];
 ---
 
 <BaseLayout {...seo}>

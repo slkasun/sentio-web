@@ -105,6 +105,36 @@ export const posSoftware = {
   inLanguage: "en",
 };
 
+export const PHARMACY_SOFTWARE_ID = `${SITE}/pos/pharmacy/#software`;
+
+export const pharmacySoftware = {
+  "@type": "SoftwareApplication",
+  "@id": PHARMACY_SOFTWARE_ID,
+  name: "Sentio POS for Pharmacies",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Pharmacy POS and management system",
+  operatingSystem: "Web",
+  url: `${SITE}/pos/pharmacy/`,
+  image: `${SITE}/assets/og-image-pos.png`,
+  description:
+    "The retail edition of Sentio POS for pharmacies: barcode billing, batch and expiry tracking, generic and brand name search, prescriptions and supplier returns, with the Web Admin Portal, payroll and Sentio Manager.",
+  featureList: [
+    "Barcode scanning at the counter and on delivery",
+    "Batch and expiry tracking, earliest expiry sold first",
+    "Expiry alerts at 90, 60 and 30 days",
+    "Generic and brand name search",
+    "Prescriptions attached to bills",
+    "Supplier returns against goods received notes",
+    "Regular customer discounts",
+    "Web Admin Portal with user roles and permissions",
+    "Inventory, purchases and suppliers",
+    "Payroll with EPF, ETF and APIT",
+  ],
+  isRelatedTo: { "@id": POS_SOFTWARE_ID },
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en",
+};
+
 export function faqPage(path: string, items: { q: string; a: string }[]) {
   return {
     "@type": "FAQPage",
