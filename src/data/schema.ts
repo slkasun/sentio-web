@@ -39,6 +39,7 @@ export const website = {
   "@id": WEBSITE_ID,
   url: `${SITE}/`,
   name: "sentioLogic",
+  alternateName: ["SentioLogic", "sentioLogic Software"],
   publisher: { "@id": ORG_ID },
   inLanguage: "en",
 };
