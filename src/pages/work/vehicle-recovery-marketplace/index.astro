@@ -36,8 +36,11 @@ const caps = [
 const title = "Vehicle Recovery Marketplace Case Study | sentioLogic";
 const description =
   "How sentioLogic designed a white-label vehicle recovery marketplace: customer booking, operator bidding and partner photo proof, for two brands on one platform.";
+// Machine-readable dates for the Article schema and article:* meta. Bump MODIFIED when the case study content changes.
+const PUBLISHED = "2026-12-01";
+const MODIFIED = "2026-12-08";
 const jsonLd = [
-  article(ROUTES.work, "White-label vehicle recovery marketplace", description, "/assets/og-image-work.png", ["Vehicle recovery", "Towing marketplace", "White-label mobile apps"]),
+  article(ROUTES.work, "White-label vehicle recovery marketplace", description, "/assets/og-image-work.png", ["Vehicle recovery", "Towing marketplace", "White-label mobile apps"], { published: PUBLISHED, modified: MODIFIED }),
   breadcrumbs(ROUTES.work, [{ name: "Vehicle recovery marketplace", path: ROUTES.work }]),
 ];
 ---
@@ -49,6 +52,8 @@ const jsonLd = [
   ogDescription="One platform, two brands: customer booking, operator bidding and partner photo proof."
   image="/assets/og-image-work.png"
   type="article"
+  published={PUBLISHED}
+  modified={MODIFIED}
   current={ROUTES.work}
   jsonLd={jsonLd}
 >

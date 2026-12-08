@@ -131,7 +131,8 @@ export const pharmacySoftware = {
     "Inventory, purchases and suppliers",
     "Payroll with EPF, ETF and APIT",
   ],
-  isRelatedTo: { "@id": POS_SOFTWARE_ID },
+  // Built on the Sentio POS core (isRelatedTo is not valid on SoftwareApplication)
+  isBasedOn: { "@id": POS_SOFTWARE_ID },
   publisher: { "@id": ORG_ID },
   inLanguage: "en",
 };
@@ -148,7 +149,15 @@ export function faqPage(path: string, items: { q: string; a: string }[]) {
   };
 }
 
-export function article(path: string, headline: string, description: string, image: string, about: string[]) {
+/** `dates` are ISO dates (YYYY-MM-DD); bump `modified` whenever the article content changes. */
+export function article(
+  path: string,
+  headline: string,
+  description: string,
+  image: string,
+  about: string[],
+  dates: { published: string; modified: string },
+) {
   return {
     "@type": "Article",
     "@id": `${SITE}${path}#article`,
@@ -159,6 +168,8 @@ export function article(path: string, headline: string, description: string, ima
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about,
+    datePublished: dates.published,
+    dateModified: dates.modified,
     inLanguage: "en",
   };
 }
