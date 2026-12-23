@@ -74,67 +74,40 @@ export function breadcrumbs(path: string, items: { name: string; path: string }[
   };
 }
 
+/*
+ * The products are subscriptions, described as Service. Google's SoftwareApplication rich result
+ * requires a price and a rating or review; pricing is on request and there are no published reviews,
+ * so that type always fails validation. Switch back only when both are real and shown on the page.
+ */
 export const POS_SOFTWARE_ID = `${SITE}/pos/#software`;
 
 export const posSoftware = {
-  "@type": "SoftwareApplication",
+  "@type": "Service",
   "@id": POS_SOFTWARE_ID,
   name: "Sentio POS",
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Restaurant POS and management system",
-  operatingSystem: "Web",
+  serviceType: "Restaurant POS and management system",
   url: `${SITE}/pos/`,
   image: `${SITE}/assets/og-image-pos.png`,
   description:
     "End-to-end restaurant POS and management system with a POS Terminal, Web Admin Portal, inventory, recipe costing and payroll with EPF, ETF and APIT.",
-  featureList: [
-    "Dine-in table and floor management",
-    "Takeaway orders",
-    "Kitchen order tickets (KOT) and printed bills",
-    "Cash, card and LankaQR payments",
-    "Discounts, advances and receipts",
-    "Multi-outlet management and reporting",
-    "Inventory, purchases, suppliers and goods received notes",
-    "Supplier bill scanning (OCR)",
-    "Recipe costing and food cost percentage",
-    "Payroll with EPF, ETF and APIT",
-    "Attendance, leave, salary advances and payslips",
-    "User roles and permissions",
-    "Google Calendar Sync for reservations",
-  ],
-  publisher: { "@id": ORG_ID },
-  inLanguage: "en",
+  provider: { "@id": ORG_ID },
+  areaServed: { "@type": "Country", name: "Sri Lanka" },
 };
 
 export const PHARMACY_SOFTWARE_ID = `${SITE}/pos/pharmacy/#software`;
 
 export const pharmacySoftware = {
-  "@type": "SoftwareApplication",
+  "@type": "Service",
   "@id": PHARMACY_SOFTWARE_ID,
   name: "Sentio POS for Pharmacies",
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Pharmacy POS and management system",
-  operatingSystem: "Web",
+  serviceType: "Pharmacy POS and management system",
   url: `${SITE}/pos/pharmacy/`,
   image: `${SITE}/assets/og-image-pos.png`,
   description:
     "The retail edition of Sentio POS for pharmacies: barcode billing, batch and expiry tracking, generic and brand name search, prescriptions and supplier returns, with the Web Admin Portal, payroll and Sentio Manager.",
-  featureList: [
-    "Barcode scanning at the counter and on delivery",
-    "Batch and expiry tracking, earliest expiry sold first",
-    "Expiry alerts at 90, 60 and 30 days",
-    "Generic and brand name search",
-    "Prescriptions attached to bills",
-    "Supplier returns against goods received notes",
-    "Regular customer discounts",
-    "Web Admin Portal with user roles and permissions",
-    "Inventory, purchases and suppliers",
-    "Payroll with EPF, ETF and APIT",
-  ],
-  // Built on the Sentio POS core (isRelatedTo is not valid on SoftwareApplication)
-  isBasedOn: { "@id": POS_SOFTWARE_ID },
-  publisher: { "@id": ORG_ID },
-  inLanguage: "en",
+  isRelatedTo: { "@id": POS_SOFTWARE_ID },
+  provider: { "@id": ORG_ID },
+  areaServed: { "@type": "Country", name: "Sri Lanka" },
 };
 
 export function faqPage(path: string, items: { q: string; a: string }[]) {
