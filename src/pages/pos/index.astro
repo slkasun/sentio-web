@@ -7,7 +7,7 @@ import CustomerCard from "../../components/ui/CustomerCard.astro";
 import EditionSwitch from "../../components/pos/EditionSwitch.astro";
 import { RESTAURANT_CUSTOMERS } from "../../data/customers";
 import { posSoftware, POS_SOFTWARE_ID, faqPage, breadcrumbs, webPage } from "../../data/schema";
-import { ROUTES } from "../../data/site";
+import { ROUTES, SITE_URL } from "../../data/site";
 import { binder } from "../../lib/bind";
 import { staticFrame, MENU, PAY_METHODS, MARQUEE, ADMIN_TABS, OPS_TABS, STAGES, REC_ROWS, PERMS, FAQS, PLANS, fmt } from "../../lib/pos-demo";
 import "../../styles/pos.css";
@@ -52,7 +52,7 @@ const description =
   "End-to-end restaurant POS and management system: billing, tables, KOT, inventory, recipe costing and EPF/ETF payroll, with a Web Admin Portal for every outlet.";
 const jsonLd = [
   posSoftware,
-  webPage(path, title, description, "WebPage", { mainEntity: { "@id": POS_SOFTWARE_ID }, breadcrumb: { "@id": `https://sentiologic.site${path}#breadcrumb` } }),
+  webPage(path, title, description, "WebPage", { mainEntity: { "@id": POS_SOFTWARE_ID }, breadcrumb: { "@id": `${SITE_URL}${path}#breadcrumb` } }),
   faqPage(path, FAQS),
   breadcrumbs(path, [{ name: "Sentio POS", path }]),
 ];

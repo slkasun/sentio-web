@@ -1,8 +1,9 @@
+import { SITE_URL as SITE } from "./site";
+
 /**
  * Shared JSON-LD nodes. Pages pass a list of nodes to their layout; Seo.astro emits them as one
  * @graph, and nodes link to each other through stable @ids (organization, website, pages).
  */
-const SITE = "https://sentiologic.site";
 const ORG_ID = `${SITE}/#organization`;
 const WEBSITE_ID = `${SITE}/#website`;
 const LANGUAGES = ["en", "si", "ta"];

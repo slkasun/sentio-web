@@ -1,9 +1,9 @@
 ---
 title: "Terms of Use"
-description: "The terms for using sentiologic.site, including the Sentio POS pages: acceptable use, intellectual property, liability and governing law."
-summary: "These terms govern your use of sentiologic.site, including the Sentio POS pages. By using the website, you agree to them. If you do not agree, please do not use the site."
+description: "The terms for using sentiologic.com, including the Sentio POS pages: acceptable use, intellectual property, liability and governing law."
+summary: "These terms govern your use of sentiologic.com, including the Sentio POS pages. By using the website, you agree to them. If you do not agree, please do not use the site."
 effective: "25 November 2026"
-updated: "25 November 2026"
+updated: "27 December 2026"
 ---
 
 ## About us

@@ -6,7 +6,7 @@ import StatusBadge from "../../../components/ui/StatusBadge.astro";
 import CustomerCard from "../../../components/ui/CustomerCard.astro";
 import EditionSwitch from "../../../components/pos/EditionSwitch.astro";
 import { pharmacySoftware, PHARMACY_SOFTWARE_ID, breadcrumbs, webPage } from "../../../data/schema";
-import { ROUTES } from "../../../data/site";
+import { ROUTES, SITE_URL } from "../../../data/site";
 import { PHARMACY_CUSTOMERS } from "../../../data/customers";
 import { binder } from "../../../lib/bind";
 import { rs2 } from "../../../lib/format";
@@ -36,7 +36,7 @@ const description =
   "Pharmacy POS with barcode billing, batch and expiry tracking, generic and brand search, prescriptions, supplier returns, payroll and a manager app.";
 const jsonLd = [
   pharmacySoftware,
-  webPage(path, title, description, "WebPage", { mainEntity: { "@id": PHARMACY_SOFTWARE_ID }, breadcrumb: { "@id": `https://sentiologic.site${path}#breadcrumb` } }),
+  webPage(path, title, description, "WebPage", { mainEntity: { "@id": PHARMACY_SOFTWARE_ID }, breadcrumb: { "@id": `${SITE_URL}${path}#breadcrumb` } }),
   breadcrumbs(path, [
     { name: "Sentio POS", path: ROUTES.pos },
     { name: "Sentio POS for Pharmacies", path },

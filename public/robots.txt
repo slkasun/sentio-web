@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sentiologic.site/sitemap.xml
+Sitemap: https://sentiologic.com/sitemap.xml

@@ -1,9 +1,9 @@
 ---
 title: "Privacy Policy"
-description: "How sentioLogic collects, uses and protects personal data shared through sentiologic.site, and the rights you have over it."
-summary: "This policy explains what personal data sentioLogic collects through sentiologic.site, why we collect it, and the choices you have. We collect only what we need to answer your enquiry and run this website."
+description: "How sentioLogic collects, uses and protects personal data shared through sentiologic.com, and the rights you have over it."
+summary: "This policy explains what personal data sentioLogic collects through sentiologic.com, why we collect it, and the choices you have. We collect only what we need to answer your enquiry and run this website."
 effective: "25 November 2026"
-updated: "25 November 2026"
+updated: "27 December 2026"
 ---
 
 ## Who we are
@@ -83,7 +83,7 @@ Email [privacy@sentiologic.site](mailto:privacy@sentiologic.site) with your requ
 
 ## Sentio POS customer data
 
-This policy covers the sentiologic.site website. When a business uses Sentio POS, the data it enters (such as its customers, orders and staff payroll records) is processed under that business’s agreement with us. In that case the business is the controller, and we process the data on its instructions as a processor.
+This policy covers the sentiologic.com website. When a business uses Sentio POS, the data it enters (such as its customers, orders and staff payroll records) is processed under that business’s agreement with us. In that case the business is the controller, and we process the data on its instructions as a processor.
 
 ## Children
 

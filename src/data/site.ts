@@ -1,6 +1,10 @@
 /**
  * Routes and company details shared by headers, footers and pages.
  */
+
+/** Public origin, no trailing slash. Also update the sitemap line in public/robots.txt if it changes. */
+export const SITE_URL = "https://sentiologic.com";
+
 export const ROUTES = {
   home: "/",
   pos: "/pos/",
