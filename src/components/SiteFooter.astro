@@ -2,7 +2,7 @@
 /**
  * Company footer. `minimal` keeps only the legal bar (contact page).
  */
-import { COMPANY, ROUTES } from "../data/site";
+import { COMPANY, LINKEDIN_URL, ROUTES } from "../data/site";
 
 interface Props { minimal?: boolean }
 const { minimal = false } = Astro.props;
@@ -37,7 +37,7 @@ const links = [
   <div class:list={["legal-bar", { "legal-bar--solo": minimal }]}>
     <div class="wrap">
       <span>
-        {minimal && <>© {year} </>}{COMPANY.legalName} · Company Reg. No. {COMPANY.regNo} · <a href={ROUTES.privacy}>Privacy Policy</a> · <a href={ROUTES.terms}>Terms of Use</a>
+        {minimal && <>© {year} </>}{COMPANY.legalName} · Company Reg. No. {COMPANY.regNo} · <a href={ROUTES.privacy}>Privacy Policy</a> · <a href={ROUTES.terms}>Terms of Use</a> · <a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>
       </span>
       <span>{COMPANY.incorporation}</span>
     </div>

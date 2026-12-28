@@ -26,5 +26,8 @@ export const COMPANY = {
   tagline: "Software, thoughtfully engineered.",
 } as const;
 
+/** Company page on LinkedIn (footer link and Organization `sameAs`) */
+export const LINKEDIN_URL = "https://www.linkedin.com/company/sentiologic/";
+
 /** Google reCAPTCHA v3 site key (contact and demo pages only; not valid on localhost) */
 export const RECAPTCHA_SITE_KEY = "6LcWsJAsAAAAAEDbhLEDGfbNHrCn_fQNSNXaOdDN";

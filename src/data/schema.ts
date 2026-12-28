@@ -1,4 +1,4 @@
-import { SITE_URL as SITE } from "./site";
+import { LINKEDIN_URL, SITE_URL as SITE } from "./site";
 
 /**
  * Shared JSON-LD nodes. Pages pass a list of nodes to their layout; Seo.astro emits them as one
@@ -18,6 +18,7 @@ export const organization = {
   logo: { "@type": "ImageObject", url: `${SITE}/assets/logo-primary.png`, width: 2025, height: 500 },
   image: `${SITE}/assets/og-image.png`,
   slogan: "Software, thoughtfully engineered.",
+  sameAs: [LINKEDIN_URL],
   email: "contact@sentiologic.site",
   identifier: { "@type": "PropertyValue", propertyID: "Sri Lanka Company Registration No.", value: "PV 00381022" },
   address: {
