@@ -152,3 +152,41 @@
 .stages .mono { font-size: 13px; color: var(--accent); }
 .stages h3 { font-family: var(--font-display); font-size: 30px; font-weight: 600; }
 .stages p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* Customer logo carousel */
+.logos { padding-top: 64px; }
+.logos__head { margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; }
+.logos__head h2 { font-weight: 400; }
+.logos__head p { font-size: 15px; color: var(--muted); }
+.logos__rail { overflow: hidden; border-top: 1px solid rgba(150,180,210,.1); border-bottom: 1px solid rgba(150,180,210,.1); padding: 18px 0; }
+.logos__track { display: flex; width: max-content; padding: 10px 0; animation: sl-logos 32s linear infinite; }
+.logos__set { display: flex; align-items: center; gap: 64px; margin: 0; padding: 0 64px 0 0; list-style: none; }
+.logos__set a { width: 170px; height: 72px; display: flex; align-items: center; justify-content: center; opacity: .62; transition: opacity .3s ease, transform .3s ease, filter .3s ease; }
+.logos__set a:hover, .logos__set a:focus-visible { opacity: 1; transform: translateY(-2px); filter: drop-shadow(0 0 14px rgba(124,242,210,.45)); }
+.logos__word { display: flex; flex-direction: column; align-items: center; line-height: 1.1; color: #e2eaf3; }
+.logos__word b { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.logos__word span { font-size: 14px; font-weight: 600; }
+.logos__rail:hover .logos__track { animation-play-state: paused; }
+/* Keyboard focus: back to the start and unmasked, with the focused logo snapped to the centre */
+.logos__rail:has(:focus-visible) { -webkit-mask-image: none; mask-image: none; scroll-snap-type: x mandatory; }
+.logos__set a:focus-visible { scroll-snap-align: center; }
+.logos__rail:has(:focus-visible) .logos__track { animation: none; }
+@keyframes sl-logos { to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) {
+  .logos__rail { -webkit-mask-image: none; mask-image: none; }
+  .logos__track { width: auto; justify-content: center; }
+  .logos__set { flex-wrap: wrap; justify-content: center; gap: 16px 40px; padding: 0 20px; }
+  .logos__set[aria-hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .logos__set { gap: 12px; }
+  .logos__set a { width: 140px; }
+  .logos__set img { max-width: 100%; height: auto; }
+}
+/* Touch screens: no endless loop (it can't be paused there); a strip to swipe, with a short intro from CustomerMarquee's script */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .logos__rail { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .logos__rail::-webkit-scrollbar { display: none; }
+  .logos__track { animation: none; }
+  .logos__set:nth-child(n + 3) { display: none; }
+}

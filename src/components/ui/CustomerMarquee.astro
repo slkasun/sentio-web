@@ -1,0 +1,74 @@
+---
+/**
+ * Customer logos scrolling in a loop. The set is repeated so the loop has no gap on wide screens;
+ * only the first set is exposed to keyboards and screen readers. The loop is CSS only (home.css).
+ * Touch screens get a swipeable strip instead, which the script below moves for the first 5 seconds
+ * it is in view.
+ */
+import { HOME_CUSTOMERS } from "../../data/customers";
+
+const SETS = [0, 1, 2, 3]; // the sl-logos keyframe moves by one set: keep it at -100% / SETS.length
+---
+
+<section class="logos" aria-labelledby="customers-title">
+  <div class="wrap logos__head sl-rv">
+    <h2 class="eyebrow" id="customers-title">// Our customers</h2>
+    <p>Businesses that choose sentioLogic software</p>
+  </div>
+  <div class="logos__rail sl-fadeedge">
+    <div class="logos__track">
+      {
+        SETS.map((n) => (
+          <ul class="logos__set" aria-hidden={n > 0 ? "true" : undefined}>
+            {HOME_CUSTOMERS.map((c) => (
+              <li>
+                <a href={c.href} target="_blank" rel="noopener" title={c.name} tabindex={n > 0 ? -1 : undefined}>
+                  {"logo" in c ? (
+                    <img src={c.logo.src} alt={c.name} width={c.logo.width} height={c.logo.height} decoding="async" />
+                  ) : (
+                    <span class="logos__word"><b>{c.wordmark.text}</b><span lang="si">{c.wordmark.sinhala}</span></span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const rail = document.querySelector<HTMLElement>(".logos__rail");
+  const track = rail?.querySelector<HTMLElement>(".logos__track");
+  const touch = matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)");
+
+  if (rail && track && touch.matches) {
+    const intro = () => {
+      if (rail.scrollLeft > 0 || rail.contains(document.activeElement)) return; // already being used
+      // 200px in 5 s: about the desktop loop's speed, slowing to a stop
+      const move = track.animate(
+        { transform: ["translateX(0)", "translateX(-200px)"] },
+        { duration: 5000, easing: "cubic-bezier(.6,.7,.8,1)", fill: "forwards" },
+      );
+      const off = new AbortController();
+      // Swap the animated offset for the same scroll position, so swiping carries on from here
+      const settle = () => {
+        off.abort();
+        const x = new DOMMatrix(getComputedStyle(track).transform).m41;
+        move.cancel();
+        rail.scrollLeft -= x;
+      };
+      move.onfinish = settle;
+      for (const type of ["pointerdown", "wheel", "focusin"]) {
+        rail.addEventListener(type, settle, { signal: off.signal, passive: true });
+      }
+    };
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      intro();
+    }, { threshold: 0.5 });
+    seen.observe(rail);
+  }
+</script>

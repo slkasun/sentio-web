@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
+import CustomerMarquee from "../components/ui/CustomerMarquee.astro";
 import StatusBadge from "../components/ui/StatusBadge.astro";
 import { binder } from "../lib/bind";
 import { staticFrame, MGR_TILES, PH_ITEMS } from "../lib/home-demo";
@@ -319,6 +320,9 @@ const jsonLd = [organization, website, webPage("/", title, description, "WebPage
       </ol>
     </div>
   </section>
+
+  <!-- CUSTOMERS -->
+  <CustomerMarquee />
 
   <CtaBand>
     <h2>Your next chapter starts with a <span class="accent">conversation.</span></h2>

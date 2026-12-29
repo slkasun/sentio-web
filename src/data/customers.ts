@@ -50,3 +50,25 @@ export const PHARMACY_CUSTOMERS: Customer[] = [
     products: ["Sentio POS for Pharmacies", "Sentio Manager"],
   },
 ];
+
+/** Home page logo carousel: pale single-colour logos for the dark background, or a text wordmark. */
+export type HomeCustomer = { name: string; href: string } & (
+  | { logo: Customer["logo"] }
+  | { wordmark: { text: string; sinhala: string } }
+);
+
+const [kurundu, saiware] = RESTAURANT_CUSTOMERS;
+const [shashi, fellowMed] = PHARMACY_CUSTOMERS;
+
+export const HOME_CUSTOMERS: HomeCustomer[] = [
+  { name: kurundu.name, href: kurundu.href, logo: { src: "/assets/clients/kurundu-light.webp", width: 87, height: 56 } },
+  { name: shashi.name, href: shashi.href, logo: { src: "/assets/clients/shashi-pharmacy-light.webp", width: 170, height: 51 } },
+  {
+    name: "Thambili",
+    href: "https://www.google.com/maps/search/?api=1&query=Thambili%20Nawala&query_place_id=ChIJQ6LRrAhZ4joRIH07E4eSL7c",
+    wordmark: { text: "Thambili", sinhala: "තැඹිලි" },
+  },
+  { name: "The Playroom", href: "https://theplayroom.lk/", logo: { src: "/assets/clients/the-playroom-light.webp", width: 78, height: 56 } },
+  { name: saiware.name, href: saiware.href, logo: { src: "/assets/clients/saiware-light.webp", width: 103, height: 56 } },
+  { name: fellowMed.name, href: fellowMed.href, logo: { src: "/assets/clients/fellow-med-light.webp", width: 164, height: 56 } },
+];
