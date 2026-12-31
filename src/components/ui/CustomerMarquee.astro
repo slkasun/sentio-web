@@ -23,11 +23,7 @@ const SETS = [0, 1, 2, 3]; // the sl-logos keyframe moves by one set: keep it at
             {HOME_CUSTOMERS.map((c) => (
               <li>
                 <a href={c.href} target="_blank" rel="noopener" title={c.name} tabindex={n > 0 ? -1 : undefined}>
-                  {"logo" in c ? (
-                    <img src={c.logo.src} alt={c.name} width={c.logo.width} height={c.logo.height} decoding="async" />
-                  ) : (
-                    <span class="logos__word"><b>{c.wordmark.text}</b><span lang="si">{c.wordmark.sinhala}</span></span>
-                  )}
+                  <img src={c.logo.src} alt={c.name} width={c.logo.width} height={c.logo.height} decoding="async" />
                 </a>
               </li>
             ))}

@@ -51,11 +51,8 @@ export const PHARMACY_CUSTOMERS: Customer[] = [
   },
 ];
 
-/** Home page logo carousel: pale single-colour logos for the dark background, or a text wordmark. */
-export type HomeCustomer = { name: string; href: string } & (
-  | { logo: Customer["logo"] }
-  | { wordmark: { text: string; sinhala: string } }
-);
+/** Home page logo carousel: pale single-colour logos for the dark background. */
+export type HomeCustomer = Pick<Customer, "name" | "href" | "logo">;
 
 const [kurundu, saiware] = RESTAURANT_CUSTOMERS;
 const [shashi, fellowMed] = PHARMACY_CUSTOMERS;
@@ -66,7 +63,7 @@ export const HOME_CUSTOMERS: HomeCustomer[] = [
   {
     name: "Thambili",
     href: "https://www.google.com/maps/search/?api=1&query=Thambili%20Nawala&query_place_id=ChIJQ6LRrAhZ4joRIH07E4eSL7c",
-    wordmark: { text: "Thambili", sinhala: "තැඹිලි" },
+    logo: { src: "/assets/clients/thambili-light.webp", width: 77, height: 56 },
   },
   { name: "The Playroom", href: "https://theplayroom.lk/", logo: { src: "/assets/clients/the-playroom-light.webp", width: 78, height: 56 } },
   { name: saiware.name, href: saiware.href, logo: { src: "/assets/clients/saiware-light.webp", width: 103, height: 56 } },

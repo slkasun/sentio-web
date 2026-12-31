@@ -163,9 +163,6 @@
 .logos__set { display: flex; align-items: center; gap: 64px; margin: 0; padding: 0 64px 0 0; list-style: none; }
 .logos__set a { width: 170px; height: 72px; display: flex; align-items: center; justify-content: center; opacity: .62; transition: opacity .3s ease, transform .3s ease, filter .3s ease; }
 .logos__set a:hover, .logos__set a:focus-visible { opacity: 1; transform: translateY(-2px); filter: drop-shadow(0 0 14px rgba(124,242,210,.45)); }
-.logos__word { display: flex; flex-direction: column; align-items: center; line-height: 1.1; color: #e2eaf3; }
-.logos__word b { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-.logos__word span { font-size: 14px; font-weight: 600; }
 .logos__rail:hover .logos__track { animation-play-state: paused; }
 /* Keyboard focus: back to the start and unmasked, with the focused logo snapped to the centre */
 .logos__rail:has(:focus-visible) { -webkit-mask-image: none; mask-image: none; scroll-snap-type: x mandatory; }
